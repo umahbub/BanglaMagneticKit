@@ -13,134 +13,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Strip Referer header so cloud Bangla TTS audio streams work reliably on GitHub Pages -->
   <meta name="referrer" content="no-referrer" />
-  <title>ছড়ার চুম্বক | Bangla Magnetic Word Kit by Toroni LLC</title>
-  <meta name="description" content="ছড়ার চুম্বক (Chhorar Chumbok) by Toroni LLC — Kid-friendly Bangla Magnetic Poetry Kit with smart word suggestions, verb conjugations, rhyme finder, and clear Bangla audio!" />
+  <title>ছড়ার চুম্বক | Bangla Magnetic Poetry Studio by Toroni LLC</title>
+  <meta name="description" content="ছড়ার চুম্বক (Chhorar Chumbok) by Toroni LLC — An interactive Bangla Magnetic Poetry Studio with contextual word suggestions, verb conjugations, rhyme discovery, and clear Bangla audio." />
   <meta name="author" content="Toroni LLC (toronillc.com)" />
-  <meta property="og:title" content="ছড়ার চুম্বক | Bangla Magnetic Word Kit by Toroni LLC" />
-  <meta property="og:description" content="Interactive Bangla Magnetic Poetry Kit for Kids — Create, listen to, and share colorful Bangla rhymes! A Toroni LLC creation (toronillc.com)." />
+  <meta property="og:title" content="ছড়ার চুম্বক | Bangla Magnetic Poetry Studio by Toroni LLC" />
+  <meta property="og:description" content="Interactive Bangla Magnetic Poetry Studio — Compose, listen to, and share Bangla poetry and rhymes. A Toroni LLC creation (toronillc.com)." />
   <meta property="og:image" content="assets/toroni-logo.png" />
   <meta property="og:site_name" content="Toroni LLC" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body class="theme-fridge show-phonetics">
 
-  <!-- Compact Top Header -->
+  <!-- Refined Editorial Header -->
   <header class="app-header">
     <div class="logo-magnet">
-      <button type="button" id="btnHeaderBrandLogo" class="toroni-logo-badge" title="A Toroni LLC Creation (toronillc.com) — Click for Parent & Teacher Hub">
+      <button type="button" id="btnHeaderBrandLogo" class="toroni-logo-badge" title="A Toroni LLC Creation (toronillc.com) — Parent & Teacher Hub">
         <img src="assets/toroni-logo.png" alt="Toroni LLC Logo" class="header-toroni-img" />
       </button>
       <div class="logo-texts">
         <h1>
           ছড়ার চুম্বক
-          <span class="brand-en">Bangla Word Kit</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-en">Bangla Poetry Studio</span>
         </h1>
         <button type="button" id="btnHeaderByToroni" class="by-toroni-tag" title="Visit Toroni Parent & Teacher Hub">
-          by <strong>TORONI</strong> • toronillc.com
+          A <strong>TORONI</strong> Publication &middot; toronillc.com
         </button>
       </div>
     </div>
 
     <div class="header-controls">
       <button id="btnOpenTemplates" class="btn-action btn-templates" title="Load a classic Bangla rhyme">
-        <span>📖</span> ছড়ার ঝুলি <span class="hide-on-mobile">(20 Choras)</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>ছড়ার সংকলন</span> <span class="btn-sub-en hide-on-mobile">20 Choras</span>
       </button>
 
       <button id="btnOpenAddWord" class="btn-action btn-add-word" title="Add your own Bangla word">
-        <span>➕</span> নতুন শব্দ <span class="hide-on-mobile">(Add Word)</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>নতুন শব্দ</span> <span class="btn-sub-en hide-on-mobile">Add</span>
       </button>
 
       <button id="btnOpenSavedPoems" class="btn-action btn-saved" title="Save or load your poems">
-        <span>💾</span> <span class="hide-on-mobile">আমার </span>খাতা (<span id="savedPoemsCount">0</span>)
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span><span class="hide-on-mobile">আমার </span>খাতা</span>
+        <span class="header-count-pill" id="savedPoemsCount">0</span>
       </button>
 
       <button id="btnOpenToroniHub" class="btn-action btn-toroni-hub" title="Toroni LLC — For Parents, Printables & Teachers">
-        <span>⛵</span> তরণী <span class="hide-on-mobile">(Parents)</span>
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"/><path d="M12 3v12"/><path d="M12 3l7 10H12"/><path d="M12 6l-6 7h6"/></svg>
+        <span>তরণী</span> <span class="btn-sub-en hide-on-mobile">Toroni</span>
       </button>
 
       <div class="more-menu-wrap">
-        <button id="btnToggleMoreMenu" class="btn-action btn-more-options" title="More Settings & Options">
-          <span>⚙️</span> অপশন <span class="hide-on-mobile">(Options ▾)</span>
+        <button id="btnToggleMoreMenu" class="btn-action btn-more-options" title="Settings & Preferences">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>অপশন</span>
+          <svg class="ui-icon ui-icon-xs hide-on-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
         <div id="moreOptionsDropdown" class="more-options-dropdown hidden">
-          <div class="dropdown-section-title">উচ্চারণ ও ব্যাকরণ (Speech &amp; Grammar)</div>
+          <div class="dropdown-section-title">উচ্চারণ ও ব্যাকরণ &middot; Speech &amp; Grammar</div>
           <button id="btnTogglePhonetics" class="dropdown-item active">
-            <span>🔤 ইংরেজি উচ্চারণ বানান (Phonetics)</span>
+            <span>ইংরেজি উচ্চারণ বানান (Phonetics)</span>
             <strong class="status-pill">ON</strong>
           </button>
           <button id="btnToggleAutoSpeak" class="dropdown-item active">
-            <span>🔊 ক্লিক করলেই শব্দের উচ্চারণ (Speak on Click)</span>
+            <span>ক্লিক করলেই উচ্চারণ (Speak on Click)</span>
             <strong class="status-pill">ON</strong>
           </button>
           <button id="btnToggleAutoAgree" class="dropdown-item active">
-            <span>🤝 স্বয়ংক্রিয় কর্তা-ক্রিয়া মিল (Auto Verb Agreement)</span>
+            <span>স্বয়ংক্রিয় কর্তা-ক্রিয়া মিল (Verb Agreement)</span>
             <strong class="status-pill">ON</strong>
           </button>
           <button id="btnAutoAgreeAll" class="dropdown-item">
-            <span>✨ এখনই সব লাইনের ক্রিয়া মেলাও (Harmonize Verbs Now)</span>
+            <span>সব লাইনের ক্রিয়া মেলাও (Harmonize Verbs)</span>
           </button>
 
           <div class="dropdown-divider"></div>
-          <div class="dropdown-section-title">বোর্ডের রঙ ও ছবি (Theme &amp; Export)</div>
+          <div class="dropdown-section-title">বোর্ডের কাগজ ও ছবি &middot; Surface &amp; Export</div>
           <div class="dropdown-theme-row">
-            <span>🎨 বোর্ডের রঙ:</span>
+            <span>কাগজের ধরন:</span>
             <div class="theme-switcher">
-              <button class="theme-btn active" data-theme="theme-fridge">🧊 সাদা</button>
-              <button class="theme-btn" data-theme="theme-sky">🌙 আকাশ</button>
-              <button class="theme-btn" data-theme="theme-meadow">🌿 মাঠ</button>
-              <button class="theme-btn" data-theme="theme-notebook">📓 খাতা</button>
+              <button class="theme-btn active" data-theme="theme-fridge">আইভরি</button>
+              <button class="theme-btn" data-theme="theme-sky">নিশীথ</button>
+              <button class="theme-btn" data-theme="theme-meadow">অরণ্য</button>
+              <button class="theme-btn" data-theme="theme-notebook">পাণ্ডুলিপি</button>
             </div>
           </div>
           <button id="btnExportImage" class="dropdown-item highlight-export">
-            <span>📸 ছড়ার রঙিন ছবি ডাউনলোড করো (Download PNG)</span>
+            <span>ছড়ার পোস্টার কার্ড ডাউনলোড (Export PNG)</span>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Two-Column Kid Workspace -->
+  <!-- Main Three-Column Literary Workspace -->
   <main class="workspace-grid">
 
-    <!-- LEFT: Spacious Word Magnet Box (100% Click-Driven for Kids!) -->
+    <!-- LEFT: Curated Word Lexicon Panel -->
     <aside class="word-browser-panel" aria-label="Bangla Word Magnets">
       <div class="panel-header">
         <!-- Primary 3-Button Mode Bar -->
         <div class="primary-mode-bar">
           <button class="cat-tab active" data-cat="smart" id="tabSmartDefault" title="Suggested Next Words">
-            ✨ পরের শব্দ
+            পরের শব্দ
           </button>
           <button class="cat-tab" data-cat="endings" id="tabEndingsMain" title="Suffixes & Endings (-এ, -ছি, -টা)">
-            🧩 প্রত্যয়
+            প্রত্যয়
           </button>
           <button type="button" id="btnToggleCatDrawer" class="btn-cat-drawer-toggle" title="Browse Categories & Alphabet">
-            📂 বিষয় ▾
+            বিষয় ▾
           </button>
         </div>
 
-        <!-- Collapsible Category, Alphabet & Optional Search Drawer -->
+        <!-- Collapsible Category, Alphabet & Search Drawer -->
         <div id="collapsibleFilterDrawer" class="collapsible-filter-drawer hidden">
-          <div class="drawer-section-label">বিষয় বেছে নাও (Pick a Topic):</div>
+          <div class="drawer-section-label">বিষয় নির্বাচন (Topics)</div>
           <div class="category-tabs" id="categoryTabs">
-            <button class="cat-tab" data-cat="popular">🌟 জনপ্রিয় (Popular)</button>
-            <button class="cat-tab" data-cat="pronoun_people">🙋 মানুষ (People)</button>
-            <button class="cat-tab" data-cat="nature">🌙 প্রকৃতি (Nature)</button>
-            <button class="cat-tab" data-cat="animals">🦜 প্রাণী (Animals)</button>
-            <button class="cat-tab" data-cat="verbs">🏃 কাজ / ক্রিয়া (Verbs)</button>
-            <button class="cat-tab" data-cat="adjectives">🎨 রং ও কেমন (Colors)</button>
-            <button class="cat-tab" data-cat="rhythm">🥁 ছন্দ (Rhythm)</button>
-            <button class="cat-tab" data-cat="objects_food">🏠 জিনিস ও খাবার (Things)</button>
-            <button class="cat-tab" data-cat="custom">✨ আমার শব্দ (My Words)</button>
-            <button class="cat-tab" data-cat="all">📚 সব শব্দ (All)</button>
+            <button class="cat-tab" data-cat="popular">জনপ্রিয় (Popular)</button>
+            <button class="cat-tab" data-cat="pronoun_people">মানুষ (People)</button>
+            <button class="cat-tab" data-cat="nature">প্রকৃতি (Nature)</button>
+            <button class="cat-tab" data-cat="animals">প্রাণী (Animals)</button>
+            <button class="cat-tab" data-cat="verbs">ক্রিয়া (Verbs)</button>
+            <button class="cat-tab" data-cat="adjectives">বিশেষণ (Adjectives)</button>
+            <button class="cat-tab" data-cat="rhythm">ছন্দ ও ধ্বনি (Rhythm)</button>
+            <button class="cat-tab" data-cat="objects_food">বস্তু ও খাবার (Objects)</button>
+            <button class="cat-tab" data-cat="custom">আমার শব্দ (Custom)</button>
+            <button class="cat-tab" data-cat="all">সব শব্দ (All)</button>
           </div>
 
-          <div class="drawer-section-label" style="margin-top:8px;">অক্ষর দিয়ে খুঁজুন (Click a First Letter):</div>
+          <div class="drawer-section-label" style="margin-top:10px;">বর্ণানুক্রমে খুঁজুন (By First Letter)</div>
           <div class="letter-filter-bar" id="letterFilterBar">
             <button class="letter-btn active" data-letter="">সব</button>
             <button class="letter-btn" data-letter="অ">অ</button>
@@ -174,9 +182,9 @@
             <button class="letter-btn" data-letter="হ">হ</button>
           </div>
 
-          <div class="search-box-wrap" style="margin-top:8px;">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="wordSearchInput" placeholder="ইংরেজি বা বাংলায় শব্দ খুঁজুন (e.g. chaand, pakhi)..." autocomplete="off" />
+          <div class="search-box-wrap" style="margin-top:10px;">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="wordSearchInput" placeholder="বাংলা বা ইংরেজিতে খুঁজুন (chaand, pakhi)..." autocomplete="off" />
             <button id="btnClearSearch" class="btn-clear-search hidden" title="Clear">✕</button>
           </div>
         </div>
@@ -184,14 +192,17 @@
 
       <!-- Context Banner + Refresh More Words Button -->
       <div id="trayContextBanner" class="tray-context-banner">
-        <span id="trayContextText">✨ পরের সম্ভাব্য শব্দ</span>
-        <div style="display:flex; align-items:center; gap:5px;">
+        <span id="trayContextText">পরের সম্ভাব্য শব্দ</span>
+        <div class="tray-banner-meta">
           <span id="wordCountBadge" class="badge-count">24টি</span>
-          <button type="button" id="btnRefreshSmart" class="btn-refresh-smart" title="আরও নতুন শব্দ দেখো">🔄 আরও</button>
+          <button type="button" id="btnRefreshSmart" class="btn-refresh-smart" title="আরও নতুন শব্দ দেখুন">
+            <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>আরও</span>
+          </button>
         </div>
       </div>
 
-      <!-- Big, Scrollable Word Magnet Tray -->
+      <!-- Scrollable Word Magnet Tray -->
       <div class="word-tray" id="wordTray" role="region" aria-live="polite"></div>
 
       <!-- Compact Footer for Punctuation & New Line -->
@@ -200,48 +211,74 @@
         <button class="sym-tile" data-symbol="," title="কমা (Comma)">,</button>
         <button class="sym-tile" data-symbol="?" title="প্রশ্নবোধক (Question)">?</button>
         <button class="sym-tile" data-symbol="!" title="বিস্ময়সূচক (Exclamation)">!</button>
-        <button id="btnNewLine" class="btn-newline">↵ নতুন লাইন (New Line)</button>
+        <button id="btnNewLine" class="btn-newline">↵ নতুন লাইন</button>
       </div>
     </aside>
 
-    <!-- CENTER: 100% Fixed Writing Work-Board (Never Shifts or Moves!) -->
+    <!-- CENTER: 100% Fixed Writing Work-Board -->
     <section class="board-and-inspector">
 
-      <!-- SINGLE-LINE TOOLBAR: Play + Speed + Align + Undo + Delete Word + Clear All -->
+      <!-- SINGLE-LINE TOOLBAR -->
       <div class="board-toolbar">
         <div class="toolbar-play-group">
-          <button id="btnPlayPoem" class="btn-play-poem" title="পুরো ছড়াটি স্পষ্ট উচ্চারণে শোনো">
-            <span>▶️</span> ছড়া শোনো <span class="hide-on-mobile">(Play)</span>
+          <button id="btnPlayPoem" class="btn-play-poem" title="পুরো ছড়াটি স্পষ্ট উচ্চারণে শুনুন">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>আবৃত্তি শুনুন</span> <span class="btn-sub-en-light hide-on-mobile">Listen</span>
           </button>
-          <button id="btnStopPoem" class="btn-stop-poem hidden" title="থামাও (Stop)">
-            <span>⏹️</span> থামাও
+          <button id="btnStopPoem" class="btn-stop-poem hidden" title="থামান (Stop)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+            <span>থামান</span>
           </button>
           <select id="speechModeSelect" class="speed-select" title="ছড়া পড়ার ধরন (Reading Style)">
-            <option value="word-by-word" selected>🐢 প্রতিটি শব্দ ধীরে</option>
-            <option value="line-paced">🎶 লাইন ধরে</option>
+            <option value="word-by-word" selected>ধীরগতি &middot; প্রতিটি শব্দ</option>
+            <option value="line-paced">ছন্দময় &middot; লাইন ধরে</option>
           </select>
         </div>
 
         <div class="toolbar-actions-group">
-          <button id="btnTidyBoard" class="btn-tool" title="লাইনে সুন্দর করে সাজাও (Align neatly)">📏 সাজাও</button>
-          <button id="btnUndo" class="btn-tool" title="আগের ধাপ (Undo)">↩️ <span class="hide-on-mobile">Undo</span></button>
-          <button id="btnDeleteSelectedWord" class="btn-tool btn-delete-one" title="নির্বাচিত বা শেষের শব্দটি মুছুন (Delete selected or last word)">⌫ শব্দ মুছুন</button>
-          <button id="btnSavePoem" class="btn-tool" title="খাতায় সেভ করো (Save Poem)">💾 সেভ</button>
-          <button id="btnToolbarExportCard" class="btn-tool btn-share-card" title="ছড়ার রঙিন পোস্টার ছবি ডাউনলোড ও শেয়ার করো (Download Poem Card)">📸 ছবি</button>
-          <button id="btnClearBoard" class="btn-tool btn-danger" title="পুরো বোর্ড খালি করো (Clear entire board)">🧹 সব মুছুন</button>
+          <button id="btnTidyBoard" class="btn-tool" title="লাইনে সুন্দর করে সাজান (Align neatly)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+            <span>সাজান</span>
+          </button>
+          <button id="btnUndo" class="btn-tool" title="আগের ধাপ (Undo)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+            <span class="hide-on-mobile">Undo</span>
+          </button>
+          <button id="btnDeleteSelectedWord" class="btn-tool btn-delete-one" title="নির্বাচিত বা শেষের শব্দটি মুছুন (Delete selected or last word)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+            <span>মুছুন</span>
+          </button>
+          <button id="btnSavePoem" class="btn-tool" title="খাতায় সংরক্ষণ করুন (Save Poem)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>সংরক্ষণ</span>
+          </button>
+          <button id="btnToolbarExportCard" class="btn-tool btn-share-card" title="ছড়ার পোস্টার কার্ড ডাউনলোড ও শেয়ার করুন (Download Poem Card)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>কার্ড</span>
+          </button>
+          <button id="btnClearBoard" class="btn-tool btn-danger" title="পুরো বোর্ড খালি করুন (Clear entire board)">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span class="hide-on-mobile">খালি</span>
+          </button>
         </div>
       </div>
 
-      <!-- Spacious Magnetic Board Area (Completely Fixed Position!) -->
+      <!-- Spacious Magnetic Board Area -->
       <div class="magnetic-board-container" id="magneticBoardContainer">
         <!-- Empty State -->
         <div id="boardEmptyState" class="board-empty-state hidden">
-          <div class="empty-illustration">🧲✨</div>
-          <h3>বাম পাশের যেকোনো শব্দে ক্লিক করো বা টেনে এখানে আনো!</h3>
-          <p>Click or drag any word magnet from the left box to start making your poem.</p>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 38h20"/>
+              <path d="M18 32l14-14a4.24 4.24 0 0 0-6-6L12 26l-2 8 8-2z"/>
+              <path d="M23 15l6 6"/>
+            </svg>
+          </div>
+          <h3>বাম পাশের শব্দ-ফলক থেকে কবিতা সাজানো শুরু করুন</h3>
+          <p>Select or drag word tiles from the lexicon on the left to compose your Bangla verse.</p>
           <div class="empty-actions">
-            <button id="btnEmptyLoadSample" class="btn-primary-glow">📖 চাঁদ মামা ছড়া লোড করো</button>
-            <button id="btnEmptyAddStarter" class="btn-secondary-glow">✨ কিছু সহজ শব্দ আনো</button>
+            <button id="btnEmptyLoadSample" class="btn-primary-glow">চাঁদ মামা ছড়া লোড করুন</button>
+            <button id="btnEmptyAddStarter" class="btn-secondary-glow">প্রারম্ভিক শব্দ যোগ করুন</button>
           </div>
         </div>
 
@@ -253,7 +290,9 @@
 
         <!-- Live Subtitle Banner When Playing Poem -->
         <div id="liveNarrationBar" class="live-narration-bar hidden">
-          <span class="narration-wave">🔊</span>
+          <span class="narration-wave" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </span>
           <div class="narration-content">
             <div id="narrationBn" class="narration-bn">আয় আয় চাঁদ মামা</div>
             <div id="narrationEn" class="narration-en">aay aay chaand mama</div>
@@ -266,27 +305,30 @@
 
     </section>
 
-    <!-- MOBILE ONLY: Quick Switcher between Word Magnets & Word Forms/Rhymes right below the Board -->
+    <!-- MOBILE ONLY: Quick Switcher between Word Lexicon & Word Options -->
     <div class="mobile-panel-switcher" id="mobilePanelSwitcher" role="tablist" aria-label="Mobile Panel Switcher">
       <button type="button" id="btnMobTabWords" class="mob-switch-btn active" data-mobtab="words">
-        🧲 শব্দের ঝুলি (Words)
+        শব্দভাণ্ডার (Words)
       </button>
       <button type="button" id="btnMobTabInspector" class="mob-switch-btn" data-mobtab="inspector">
-        🪄 রূপ ও ছন্দ <span id="mobSelectedWordBadge" class="mob-word-badge">যা</span>
+        রূপ ও ছন্দ <span id="mobSelectedWordBadge" class="mob-word-badge">যা</span>
       </button>
     </div>
 
-    <!-- RIGHT COLUMN: Dedicated Word Options Sidebar (Verb Forms, Endings & Rhymes) -->
+    <!-- RIGHT COLUMN: Dedicated Word Options & Prosody Inspector -->
     <aside class="word-inspector-sidebar" id="inspectorDock" aria-label="Word Forms and Rhymes">
       <div class="sidebar-header-title">
-        <span>🪄 শব্দের রূপ ও ছন্দ (Word Options)</span>
+        <span>শব্দের রূপ ও ছন্দ</span>
+        <span class="sidebar-header-en">Morphology &amp; Rhyme</span>
       </div>
 
       <!-- Shown when no word is selected on the board -->
       <div id="inspectorPlaceholder" class="inspector-placeholder">
-        <div class="placeholder-icon">👆</div>
-        <p>বোর্ডের যেকোনো শব্দের ওপর ক্লিক করলে এখানে তার <strong>ক্রিয়ার রূপ (আমি/তুমি/সে)</strong>, <strong>বিভক্তি (-টি, -গুলো, -এ)</strong> ও <strong>ছন্দ</strong> দেখা যাবে!</p>
-        <button id="btnQuickRhymeLast" class="btn-rhyme-helper">🎵 শেষ শব্দের ছন্দ মেলাও (Rhymes)</button>
+        <div class="placeholder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <p>বোর্ডের যেকোনো শব্দে ক্লিক করলে এখানে তার <strong>ক্রিয়ার রূপ</strong>, <strong>বিভক্তি (-টি, -গুলো, -এ)</strong> এবং <strong>ছন্দের মিল</strong> দেখা যাবে।</p>
+        <button id="btnQuickRhymeLast" class="btn-rhyme-helper">শেষ শব্দের ছন্দ খুঁজুন (Find Rhymes)</button>
       </div>
 
       <!-- Shown whenever a word on the board IS selected -->
@@ -294,51 +336,58 @@
         <!-- Selected Word Card -->
         <div class="sidebar-word-card">
           <div class="selected-word-pill">
-            <span id="inspCategoryBadge" class="insp-cat-badge hidden">শব্দ</span>
-            <span id="inspWordBn" class="insp-word-bn">যা</span>
-            <span id="inspWordPhonetic" class="insp-word-phonetic">(ja)</span>
-            <button id="btnInspSpeak" class="btn-speak-mini" title="শব্দটির উচ্চারণ শোনো">🔊 শোনো</button>
+            <div class="selected-word-meta">
+              <span id="inspCategoryBadge" class="insp-cat-badge hidden">শব্দ</span>
+              <div class="selected-word-main">
+                <span id="inspWordBn" class="insp-word-bn">যা</span>
+                <span id="inspWordPhonetic" class="insp-word-phonetic">/ja/</span>
+              </div>
+            </div>
+            <button id="btnInspSpeak" class="btn-speak-mini" title="শব্দটির উচ্চারণ শুনুন">
+              <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>শুনুন</span>
+            </button>
           </div>
 
           <div id="inspMorphBreakdown" class="insp-morph-breakdown hidden">
             <span id="inspMorphFormula">মাছ + এ</span>
-            <button id="btnInspPeelEnding" class="btn-peel" title="বিভক্তি আলাদা করো">✂️ মূল শব্দ</button>
+            <button id="btnInspPeelEnding" class="btn-peel" title="বিভক্তি আলাদা করুন">মূল শব্দ</button>
           </div>
 
           <div class="magic-bar-right-actions">
-            <button id="btnInspDuplicate" class="btn-mini" title="এই শব্দটি আরেকটি কপি করো">📋 কপি</button>
-            <button id="btnInspDelete" class="btn-mini btn-mini-danger" title="এই শব্দটি মুছে ফেলো">🗑️ শব্দ মুছুন</button>
-            <button id="btnInspClose" class="btn-mini" style="flex:0 0 30px;" title="বন্ধ করো">✕</button>
+            <button id="btnInspDuplicate" class="btn-mini" title="শব্দটির অনুলিপি তৈরি করুন">অনুলিপি</button>
+            <button id="btnInspDelete" class="btn-mini btn-mini-danger" title="শব্দটি মুছে ফেলুন">মুছে ফেলুন</button>
+            <button id="btnInspClose" class="btn-mini btn-mini-close" title="বন্ধ করুন">✕</button>
           </div>
         </div>
 
         <!-- 3 Clear Mode Tabs -->
         <div class="insp-mode-tabs">
-          <button class="insp-tab active" data-insptab="verb">🏃 ক্রিয়া (Verb)</button>
-          <button class="insp-tab" data-insptab="noun">🧩 বিভক্তি (-এ/-টা)</button>
-          <button class="insp-tab" data-insptab="rhyme">🎵 ছন্দ (Rhyme)</button>
+          <button class="insp-tab active" data-insptab="verb">ক্রিয়া</button>
+          <button class="insp-tab" data-insptab="noun">বিভক্তি</button>
+          <button class="insp-tab" data-insptab="rhyme">ছন্দ</button>
         </div>
 
         <!-- Scrollable Options Area inside Right Column -->
         <div class="sidebar-panes-scroll">
           <!-- Pane 1: Verb Forms by Subject -->
           <div id="inspPaneVerb" class="insp-pane">
-            <div class="sidebar-sub-label">কর্তা বেছে নাও (Pick Subject):</div>
+            <div class="sidebar-sub-label">কর্তা নির্বাচন করুন (Subject)</div>
             <div class="subject-pills" id="subjectPills">
-              <button class="subj-pill active" data-subj="আমি">আমি (I)</button>
-              <button class="subj-pill" data-subj="তুমি">তুমি (You)</button>
+              <button class="subj-pill active" data-subj="আমি">আমি</button>
+              <button class="subj-pill" data-subj="তুমি">তুমি</button>
               <button class="subj-pill" data-subj="তুই">তুই</button>
               <button class="subj-pill" data-subj="সে">সে / তারা</button>
               <button class="subj-pill" data-subj="আপনি">আপনি</button>
             </div>
-            <div class="sidebar-sub-label" style="margin-top:8px;">ক্লিক করলে বোর্ডের শব্দটি বদলে যাবে:</div>
+            <div class="sidebar-sub-label" style="margin-top:12px;">কাল ও রূপ (ক্লিক করলে বোর্ডে বদলে যাবে)</div>
             <div id="verbConjugationGrid" class="verb-conjugation-grid"></div>
           </div>
 
           <!-- Pane 2: Noun Endings -->
           <div id="inspPaneNoun" class="insp-pane hidden">
-            <div class="sidebar-sub-label">শব্দের শেষে বিভক্তি যোগ করো:</div>
-            <div id="kitAttestedEndingsRow" class="kit-attested-inline hidden" style="margin-bottom:6px;">
+            <div class="sidebar-sub-label">শব্দের সাথে বিভক্তি ও প্রত্যয় যুক্ত করুন</div>
+            <div id="kitAttestedEndingsRow" class="kit-attested-inline hidden" style="margin-bottom:8px;">
               <div id="kitAttestedChips" class="inflection-chips"></div>
             </div>
             <div id="nounInflectionChips" class="inflection-chips"></div>
@@ -346,7 +395,7 @@
 
           <!-- Pane 3: Rhymes -->
           <div id="inspPaneRhyme" class="insp-pane hidden">
-            <div class="sidebar-sub-label"><strong id="rhymeTargetLabel">যা</strong>-এর ছন্দ (ক্লিক করলে বোর্ডে যোগ হবে):</div>
+            <div class="sidebar-sub-label"><strong id="rhymeTargetLabel">যা</strong>-এর সমধ্বনি ছন্দ (ক্লিক করে যোগ করুন)</div>
             <div id="rhymeResultsGrid" class="rhyme-results-grid"></div>
           </div>
         </div>
@@ -359,20 +408,20 @@
     <div class="modal-card modal-large">
       <div class="modal-header">
         <div>
-          <h2>📖 ছড়ার ঝুলি — ২০টি প্রিয় বাংলা ছড়া</h2>
-          <p class="modal-sub">যেকোনো ছড়া বোর্ডে সাজিয়ে শোনো অথবা শব্দ বদলে নতুন ছড়া বানাও!</p>
+          <h2>ছড়ার সংকলন &mdash; ২০টি চিরায়ত বাংলা ছড়া</h2>
+          <p class="modal-sub">যেকোনো ছড়া বোর্ডে সাজিয়ে আবৃত্তি শুনুন অথবা শব্দ বদলে নতুন রূপ দিন।</p>
         </div>
-        <button class="btn-close-modal" data-close="modalTemplates">✕</button>
+        <button class="btn-close-modal" data-close="modalTemplates" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div class="template-mode-bar">
           <label class="radio-pill">
             <input type="radio" name="templateLoadMode" value="short" checked />
-            <span>🌱 প্রথম ৪ লাইন (ছোটদের জন্য সহজ)</span>
+            <span>প্রথম ৪ পঙ্‌ক্তি (সংক্ষিপ্ত)</span>
           </label>
           <label class="radio-pill">
             <input type="radio" name="templateLoadMode" value="full" />
-            <span>📜 সম্পূর্ণ ছড়া (Full Poem)</span>
+            <span>সম্পূর্ণ ছড়া (Full Poem)</span>
           </label>
         </div>
         <div id="templatesGrid" class="templates-grid"></div>
@@ -385,17 +434,18 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2>➕ নতুন বাংলা শব্দ যোগ করো</h2>
+          <h2>নতুন বাংলা শব্দ সংযোজন</h2>
+          <p class="modal-sub">আপনার পছন্দমতো যেকোনো শব্দ ভাণ্ডারে যুক্ত করুন।</p>
         </div>
-        <button class="btn-close-modal" data-close="modalAddWord">✕</button>
+        <button class="btn-close-modal" data-close="modalAddWord" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <form id="formAddWord" class="add-word-form">
           <div class="form-row">
             <label for="newWordBn">বাংলা শব্দ (Bangla Word) *</label>
             <div class="input-with-speak">
-              <input type="text" id="newWordBn" placeholder="যেমন: প্রজাপতি, হাসি..." required />
-              <button type="button" id="btnPreviewNewWordSpeak" class="btn-speak-preview">🔊 শোনো</button>
+              <input type="text" id="newWordBn" placeholder="যেমন: প্রজাপতি, রৌদ্র, শিউলি..." required />
+              <button type="button" id="btnPreviewNewWordSpeak" class="btn-speak-preview">উচ্চারণ</button>
             </div>
           </div>
 
@@ -407,29 +457,29 @@
             <div class="form-row">
               <label for="newWordCategory">শব্দের ধরন (Category)</label>
               <select id="newWordCategory">
-                <option value="pronoun_people">🙋 মানুষ (People)</option>
-                <option value="nature">🌙 প্রকৃতি (Nature)</option>
-                <option value="animals">🦜 প্রাণী (Animals)</option>
-                <option value="verbs">🏃 কাজ / ক্রিয়া (Verb)</option>
-                <option value="adjectives">🎨 রং ও বিশেষণ (Adjective)</option>
-                <option value="rhythm">🥁 ছন্দ (Rhythm)</option>
-                <option value="objects_food">🏠 জিনিস ও খাবার (Things)</option>
-                <option value="endings">🧩 প্রত্যয় (Ending)</option>
+                <option value="pronoun_people">মানুষ ও সর্বনাম (People)</option>
+                <option value="nature">প্রকৃতি (Nature)</option>
+                <option value="animals">প্রাণী (Animals)</option>
+                <option value="verbs">ক্রিয়া (Verb)</option>
+                <option value="adjectives">বিশেষণ (Adjective)</option>
+                <option value="rhythm">ছন্দ ও ধ্বনি (Rhythm)</option>
+                <option value="objects_food">বস্তু ও খাবার (Objects)</option>
+                <option value="endings">প্রত্যয় (Ending)</option>
               </select>
             </div>
           </div>
 
           <div class="new-word-preview-box">
-            <div class="preview-title">✨ শব্দের বিভিন্ন রূপ:</div>
+            <div class="preview-title">শব্দের সম্ভাব্য রূপ (Preview Forms)</div>
             <div id="newWordFormsPreview" class="inflection-chips"></div>
           </div>
 
           <div class="form-actions">
             <label class="checkbox-inline">
               <input type="checkbox" id="chkAddDirectlyToBoard" checked />
-              <span>বোর্ডেও যোগ করো (Also add to board)</span>
+              <span>সরাসরি বোর্ডেও যোগ করুন</span>
             </label>
-            <button type="submit" class="btn-primary-glow">➕ যোগ করো</button>
+            <button type="submit" class="btn-primary-glow">শব্দ যোগ করুন</button>
           </div>
         </form>
       </div>
@@ -441,10 +491,10 @@
     <div class="modal-card modal-large">
       <div class="modal-header">
         <div>
-          <h2>💾 আমার ছড়ার খাতা (My Saved Poems)</h2>
-          <p class="modal-sub">তোমার সেভ করা ছড়াগুলো এখানে জমা থাকে।</p>
+          <h2>আমার ছড়ার খাতা (Saved Compositions)</h2>
+          <p class="modal-sub">সংরক্ষিত ছড়া ও কবিতাগুলো এখানে জমা থাকে।</p>
         </div>
-        <button class="btn-close-modal" data-close="modalSavedPoems">✕</button>
+        <button class="btn-close-modal" data-close="modalSavedPoems" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <div id="savedPoemsList" class="saved-poems-list"></div>
@@ -459,22 +509,22 @@
         <div class="toroni-hub-brand-row">
           <img src="assets/toroni-logo.png" alt="Toroni LLC" class="toroni-hub-logo" />
           <div>
-            <h2>তরণী অভিভাবক ও শিক্ষক কর্নার (Toroni Parent &amp; Teacher Hub)</h2>
-            <p class="modal-sub">A Creative Cultural &amp; Educational Initiative by <strong>Toroni LLC</strong> (toronillc.com)</p>
+            <h2>তরণী অভিভাবক ও শিক্ষক কর্নার</h2>
+            <p class="modal-sub">Toroni Parent &amp; Educator Hub &middot; Published by <strong>Toroni LLC</strong> (toronillc.com)</p>
           </div>
         </div>
-        <button class="btn-close-modal" data-close="modalToroniHub">✕</button>
+        <button class="btn-close-modal" data-close="modalToroniHub" aria-label="Close">✕</button>
       </div>
 
       <div class="modal-body">
         <!-- Child-Safe Parent Gate Prompt (Appears briefly before opening external links) -->
         <div id="parentGateBox" class="parent-gate-box hidden">
-          <div class="gate-title">🔒 অভিভাবক যাচাই (Quick Parent Check)</div>
-          <p class="gate-desc">বাইরের ওয়েবসাইটে যাওয়ার আগে উত্তরটি লিখুন — Please solve to open <strong id="parentGateTargetLabel">toronillc.com</strong>:</p>
+          <div class="gate-title">অভিভাবক যাচাইকরণ &middot; Parent Verification</div>
+          <p class="gate-desc">বাইরের ওয়েবসাইটে যাওয়ার আগে উত্তরটি লিখুন &mdash; Please solve to visit <strong id="parentGateTargetLabel">toronillc.com</strong>:</p>
           <form id="formParentGate" class="gate-form">
             <span id="parentGateQuestion" class="gate-math">4 + 3 = ?</span>
             <input type="number" id="parentGateInput" class="gate-input" placeholder="?" required autocomplete="off" />
-            <button type="submit" class="btn-primary-glow" style="padding:7px 16px; font-size:0.9rem;">খুলুন (Continue ➔)</button>
+            <button type="submit" class="btn-primary-glow" style="padding:7px 16px; font-size:0.88rem;">প্রবেশ করুন (Continue)</button>
             <button type="button" id="btnCancelParentGate" class="btn-mini" style="flex:0 0 auto; padding:7px 12px;">বাতিল</button>
           </form>
         </div>
@@ -482,17 +532,17 @@
         <!-- Publisher Spotlight Banner -->
         <div class="toroni-hero-banner">
           <div class="toroni-hero-text">
-            <h3>⛵ বাংলা ভাষা, গল্প ও সৃজনশীলতার আনন্দ — Toroni LLC</h3>
+            <h3>বাংলা ভাষা, সাহিত্য ও সৃজনশীল চর্চা &mdash; Toroni LLC</h3>
             <p>
-              <strong>ছড়ার চুম্বক (Chhorar Chumbok)</strong> শিশুদের খেলার ছলে বাংলা শব্দ, ছন্দ ও বাক্য গঠনের আনন্দ দিতে তৈরি করেছে <strong>Toroni LLC</strong>।
-              আমাদের ওয়েবসাইট <strong>toronillc.com</strong>-এ পাবেন ছোটদের বাংলা গল্প (Bangla Storytelling for Kids), আর্ট ও ক্রাফট টিউটোরিয়াল এবং সৃজনশীল উপকরণ!
+              <strong>ছড়ার চুম্বক (Chhorar Chumbok)</strong> বাংলা শব্দ, ছন্দ ও বাক্যগঠনের সৌন্দর্য অনুভব করার একটি আধুনিক ডিজিটাল মাধ্যম, যা তৈরি করেছে <strong>Toroni LLC</strong>।
+              আমাদের ওয়েবসাইট <strong>toronillc.com</strong>-এ পাবেন বাংলা গল্প (Bangla Storytelling), শিল্প ও কারুকলা (Arts &amp; Crafts) এবং সৃজনশীল শিক্ষামূলক উপকরণ।
             </p>
             <div class="toroni-hero-actions">
               <button type="button" class="btn-primary-glow btn-ext-link" data-exturl="mainWebsite" data-label="toronillc.com">
-                🌐 Visit toronillc.com ➔
+                Visit toronillc.com &rarr;
               </button>
               <button type="button" id="btnHubDownloadCard" class="btn-secondary-glow">
-                📸 ছড়ার রঙিন কার্ড ডাউনলোড করো (Share Poem Card)
+                ছড়ার পোস্টার কার্ড ডাউনলোড করুন (Export PNG)
               </button>
             </div>
           </div>
@@ -501,29 +551,29 @@
         <!-- Offerings & Ecosystem Grid -->
         <div class="toroni-cards-grid">
           <div class="toroni-hub-card">
-            <div class="hub-card-badge">📖 Free on Toroni</div>
-            <h4>📚 ছোটদের বাংলা গল্প ও আর্ট-ক্রাফট</h4>
-            <p>Toroni LLC-এর বাংলা রূপকথা, শিক্ষামূলক গল্প (Bangla Storytelling) এবং ধাপে ধাপে ড্রয়িং ও পেপার ক্রাফট টিউটোরিয়াল দেখুন।</p>
+            <div class="hub-card-badge">Curated on Toroni</div>
+            <h4>বাংলা গল্প ও শিল্প-কারুকলা</h4>
+            <p>Toroni LLC-এর বাংলা গল্পপাঠ (Bangla Storytelling) এবং ধাপে ধাপে ড্রয়িং ও পেপার ক্রাফট টিউটোরিয়াল দেখুন।</p>
             <button type="button" class="btn-tpl-load btn-ext-link" data-exturl="banglaStories" data-label="Toroni Stories & Crafts">
-              🎨 গল্প ও ক্রাফট দেখুন (toronillc.com)
+              গল্প ও কারুকলা দেখুন (toronillc.com)
             </button>
           </div>
 
           <div class="toroni-hub-card">
-            <div class="hub-card-badge badge-upcoming">🖨️ Printable &amp; Fridge Kit</div>
-            <h4>🧲 প্রিন্টেবল ও ফিজিক্যাল ম্যাগনেট কিট</h4>
-            <p>ঘরের ফ্রিজে বা বোর্ডে লাগানোর জন্য রঙিন প্রিন্টেবল বাংলা শব্দের শিট (PDF) এবং আসল ম্যাগনেটিক বক্স সেট শীঘ্রই আসছে!</p>
+            <div class="hub-card-badge badge-upcoming">Printable &amp; Physical Edition</div>
+            <h4>প্রিন্টেবল ও ফিজিক্যাল ম্যাগনেট কিট</h4>
+            <p>ফ্রিজে বা বোর্ডে সাজানোর জন্য উচ্চমানের প্রিন্টেবল বাংলা শব্দের শিট (PDF) এবং আসল ম্যাগনেটিক বক্স সেট শীঘ্রই আসছে।</p>
             <button type="button" class="btn-tpl-speak btn-hub-printable" data-exturl="printableKitCheckout" data-label="Toroni Printable Magnet Kit">
-              ✨ বিস্তারিত দেখুন (Learn More)
+              বিস্তারিত জানুন (Learn More)
             </button>
           </div>
 
           <div class="toroni-hub-card">
-            <div class="hub-card-badge badge-school">🏫 Schools &amp; Communities</div>
-            <h4>🎓 বাংলা স্কুল ও শিক্ষক সংস্করণ</h4>
-            <p>প্রবাসের বাংলা স্কুল (Bangla Heritage Schools) ও সাংস্কৃতিক সংগঠনের ক্লাসরুমে ব্যবহারের জন্য বিশেষ ওয়ার্কশিট ও পার্টনারশিপ।</p>
+            <div class="hub-card-badge badge-school">Schools &amp; Institutions</div>
+            <h4>বাংলা স্কুল ও শিক্ষক সংস্করণ</h4>
+            <p>প্রবাসের বাংলা স্কুল (Bangla Heritage Schools) ও সাংস্কৃতিক প্রতিষ্ঠানের শ্রেণিকক্ষে ব্যবহারের জন্য বিশেষ ওয়ার্কশিট ও সহযোগিতা।</p>
             <button type="button" class="btn-tpl-load btn-ext-link" data-exturl="schoolLicenseInquiry" data-label="Toroni School Partnership">
-              ✉️ যোগাযোগ করুন (toronillc.com)
+              যোগাযোগ করুন (toronillc.com)
             </button>
           </div>
         </div>

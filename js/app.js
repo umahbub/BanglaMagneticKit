@@ -142,20 +142,22 @@
   const elRhymeTargetLabel = document.getElementById('rhymeTargetLabel');
   const elRhymeResultsGrid = document.getElementById('rhymeResultsGrid');
 
+  const SPEAK_ICON_SVG = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
   const CATEGORY_LABELS = {
-    smart: '✨ পরের সম্ভাব্য শব্দ',
-    popular: '🌟 জনপ্রিয় শব্দ',
-    pronoun_people: '🙋 মানুষ ও সর্বনাম',
-    nature: '🌙 প্রকৃতি ও আকাশ',
-    animals: '🦜 পাখি ও প্রাণী',
-    verbs: '🏃 কাজ ও ক্রিয়া',
-    adjectives: '🎨 রং ও বিশেষণ',
-    rhythm: '🥁 ছন্দ ও ধ্বনি',
-    objects_food: '🏠 জিনিস ও খাবার',
-    endings: '🧩 প্রত্যয় (-এ, -ছি, -টা)',
-    custom: '✨ আমার যোগ করা শব্দ',
-    all: '📚 সব শব্দ',
-    general: '✨ ছড়ার শব্দ'
+    smart: 'পরের সম্ভাব্য শব্দ',
+    popular: 'জনপ্রিয় শব্দ',
+    pronoun_people: 'মানুষ ও সর্বনাম',
+    nature: 'প্রকৃতি ও আকাশ',
+    animals: 'পাখি ও প্রাণী',
+    verbs: 'কাজ ও ক্রিয়া',
+    adjectives: 'রং ও বিশেষণ',
+    rhythm: 'ছন্দ ও ধ্বনি',
+    objects_food: 'বস্তু ও খাবার',
+    endings: 'প্রত্যয় (-এ, -ছি, -টা)',
+    custom: 'আমার যোগ করা শব্দ',
+    all: 'সব শব্দ',
+    general: 'ছড়ার শব্দ'
   };
 
   let toastTimer = null;
@@ -201,8 +203,8 @@
       const isDrawerCat = (cat !== 'smart' && cat !== 'endings');
       elBtnToggleCatDrawer.classList.toggle('open', isDrawerCat);
       elBtnToggleCatDrawer.textContent = isDrawerCat
-        ? `${CATEGORY_LABELS[cat] || '📂 বিষয়'} ▾`
-        : '📂 বিষয় ▾';
+        ? `${CATEGORY_LABELS[cat] || 'বিষয়'} ▾`
+        : 'বিষয় ▾';
     }
   }
 
@@ -224,7 +226,7 @@
         item.w.includes(q) || (item.p && item.p.toLowerCase().includes(q))
       );
       if (elWordCountBadge) elWordCountBadge.textContent = `${matches.length}টি`;
-      if (elTrayContextText) elTrayContextText.textContent = `🔍 "${state.searchQuery}" অনুসন্ধানের ফলাফল`;
+      if (elTrayContextText) elTrayContextText.textContent = `"${state.searchQuery}" অনুসন্ধানের ফলাফল`;
       if (elBtnRefreshSmart) elBtnRefreshSmart.classList.add('hidden');
       renderWordTileList(matches.slice(0, 120));
       return;
@@ -256,7 +258,7 @@
       const endingsList = DATA.endings || [];
       if (elWordCountBadge) elWordCountBadge.textContent = `${endingsList.length}টি`;
       if (elTrayContextText) {
-        elTrayContextText.textContent = '🧩 যেকোনো প্রত্যয় (-এ, -ছি, -টা) টেনে বোর্ডের শব্দের ওপর ছাড়লে বা ক্লিক করলে যুক্ত হবে!';
+        elTrayContextText.textContent = 'প্রত্যয় (-এ, -ছি, -টা) শব্দের ওপর ছাড়লে বা ক্লিক করলে যুক্ত হবে';
       }
       const frag = document.createDocumentFragment();
       endingsList.forEach(endObj => {
@@ -273,7 +275,7 @@
             <span class="tile-bn">-${endObj.text}</span>
             <span class="tile-phonetic">-${ph}</span>
           </div>
-          <button type="button" class="tile-speak-btn" title="উচ্চারণ শোনো">🔊</button>
+          <button type="button" class="tile-speak-btn" title="উচ্চারণ শুনুন">${SPEAK_ICON_SVG}</button>
         `;
         setupTrayTileEvents(tile, endObj.text, 'endings', true);
         frag.appendChild(tile);
@@ -312,10 +314,10 @@
   function renderWordTileList(list) {
     if (list.length === 0) {
       elWordTray.innerHTML = `
-        <div style="padding: 24px; text-align: center; color: #64748b; width: 100%;">
-          <p style="margin-bottom: 10px; font-size: 1rem;">কোনো শব্দ পাওয়া যায়নি</p>
-          <button type="button" id="btnTrayAddSearchWord" class="btn-primary-glow" style="font-size: 0.9rem; padding: 8px 16px;">
-            ➕ "${state.searchQuery || 'নতুন শব্দ'}" যোগ করো
+        <div style="padding: 24px; text-align: center; color: #76808f; width: 100%;">
+          <p style="margin-bottom: 12px; font-size: 0.92rem;">কোনো শব্দ পাওয়া যায়নি</p>
+          <button type="button" id="btnTrayAddSearchWord" class="btn-primary-glow" style="font-size: 0.84rem; padding: 7px 14px;">
+            "${state.searchQuery || 'নতুন শব্দ'}" যুক্ত করুন
           </button>
         </div>
       `;
@@ -343,7 +345,7 @@
           <span class="tile-bn">${displayW}</span>
           <span class="tile-phonetic">${ph}</span>
         </div>
-        <button type="button" class="tile-speak-btn" title="উচ্চারণ শোনো (${ph})">🔊</button>
+        <button type="button" class="tile-speak-btn" title="উচ্চারণ শুনুন (${ph})">${SPEAK_ICON_SVG}</button>
       `;
 
       setupTrayTileEvents(tile, item.w, item.c || 'general', isEnding);
@@ -503,21 +505,21 @@
     const mobile = isMobileViewport();
     if (measureCtx) {
       measureCtx.font = mobile
-        ? '700 17px "Baloo Da 2", "Hind Siliguri", sans-serif'
-        : '700 20px "Baloo Da 2", "Hind Siliguri", sans-serif';
+        ? '600 16.5px "Noto Serif Bengali", "Hind Siliguri", serif'
+        : '600 19.5px "Noto Serif Bengali", "Hind Siliguri", serif';
       const bnW = measureCtx.measureText(word).width;
       let phW = 0;
       if (state.showPhonetics) {
         measureCtx.font = mobile
-          ? '500 10.5px "Fredoka", sans-serif'
-          : '500 12px "Fredoka", sans-serif';
+          ? '500 10.5px "Plus Jakarta Sans", sans-serif'
+          : '500 11.5px "Plus Jakarta Sans", sans-serif';
         phW = measureCtx.measureText(ph).width;
       }
-      const padBorder = mobile ? 24 : 32;
+      const padBorder = mobile ? 26 : 34;
       return Math.max(mobile ? 48 : 58, Math.ceil(Math.max(bnW, phW) + padBorder + 4));
     }
     const charLen = Math.max(word.length * 14, state.showPhonetics ? ph.length * 8 : 0);
-    return Math.max(58, charLen + 32);
+    return Math.max(58, charLen + 34);
   }
 
   function getNextPositionForLine(lineIdx, nextWord = '') {
@@ -567,7 +569,7 @@
       x: pos.x,
       y: pos.y,
       lineIdx: pos.lineIdx,
-      tilt: (Math.random() * 1.8 - 0.9).toFixed(2)
+      tilt: (Math.random() * 0.9 - 0.45).toFixed(2)
     };
 
     state.boardTiles.push(newTile);
@@ -608,7 +610,7 @@
     renderBoard();
     renderInspector();
     if (state.activeCategory === 'smart') renderWordBrowser();
-    showToast(`✨ "${oldWord}" + "-${endingText}" ➔ "${fused}" (${Engine.transliterate(fused)})`);
+    showToast(`"${oldWord}" + "-${endingText}" → "${fused}" (${Engine.transliterate(fused)})`);
     if (state.autoSpeak) {
       Engine.speakWord(fused);
     }
@@ -673,7 +675,7 @@
           const prev = t.word;
           t.word = agreed;
           anyUpdated = true;
-          showToast(`🤝 কর্তা "${detectedSubj}" অনুযায়ী "${prev}" ➔ "${agreed}" হয়েছে!`);
+          showToast(`কর্তা "${detectedSubj}" অনুযায়ী "${prev}" → "${agreed}" হয়েছে`);
         }
       }
     });
@@ -848,7 +850,7 @@
     renderBoard();
     renderInspector();
     if (state.activeCategory === 'smart') renderWordBrowser();
-    showToast(`⌫ "${removedWord}" শব্দটি মোছা হয়েছে (Undo দিয়ে ফিরিয়ে আনা যাবে)`);
+    showToast(`"${removedWord}" শব্দটি মোছা হয়েছে (Undo দিয়ে ফিরিয়ে আনা যাবে)`);
   }
 
   function setupBoardTileDrag(el, tile) {
@@ -994,7 +996,7 @@
     elInspectorActive.classList.remove('hidden');
 
     const ph = Engine.transliterate(tile.word);
-    elInspCategoryBadge.textContent = CATEGORY_LABELS[tile.category] || '✨ শব্দ';
+    elInspCategoryBadge.textContent = CATEGORY_LABELS[tile.category] || 'শব্দ';
     elInspWordBn.textContent = tile.word;
     elInspWordPhonetic.textContent = `/${ph}/`;
 
@@ -1258,7 +1260,7 @@
           x: curX,
           y: topOff + visualLineIdx * lineH,
           lineIdx: visualLineIdx,
-          tilt: (Math.random() * 1.6 - 0.8).toFixed(2)
+          tilt: (Math.random() * 0.7 - 0.35).toFixed(2)
         });
 
         curX += wWidth + gap;
@@ -1310,7 +1312,7 @@
       visualLineIdx += 1;
     });
     renderBoard();
-    showToast('📏 সব শব্দ লাইনে সুন্দর করে সাজানো হয়েছে!');
+    showToast('সব শব্দ পঙ্‌ক্তিতে সুন্দরভাবে সাজানো হয়েছে');
   }
 
   function updateSavedPoemsBadge() {
@@ -1336,7 +1338,7 @@
     savedPoems.unshift(poemRecord);
     localStorage.setItem(STORAGE_SAVED_POEMS, JSON.stringify(savedPoems));
     updateSavedPoemsBadge();
-    showToast(`💾 "${poemRecord.title}" আমার খাতায় সেভ হয়েছে!`);
+    showToast(`"${poemRecord.title}" আপনার খাতায় সংরক্ষিত হয়েছে`);
   }
 
   function renderSavedPoemsModal() {
@@ -1345,28 +1347,29 @@
     listEl.innerHTML = '';
 
     if (savedPoems.length === 0) {
-      listEl.innerHTML = `<p style="color:#64748b; padding: 16px;">তোমার খাতায় এখনো কোনো ছড়া সেভ করা হয়নি। বোর্ডের উপরের <strong>💾 সেভ</strong> বাটনে ক্লিক করে ছড়া সংরক্ষণ করো!</p>`;
+      listEl.innerHTML = `<p style="color:#76808f; padding: 16px;">আপনার খাতায় এখনো কোনো ছড়া সংরক্ষিত নেই। বোর্ডের উপরের <strong>সংরক্ষণ</strong> বাটনে ক্লিক করে রচনা সংরক্ষণ করুন।</p>`;
       return;
     }
 
-    savedPoems.forEach(sp => {
+    savedPoems.forEach((sp, spIdx) => {
       const card = document.createElement('div');
       card.className = 'template-card';
+      const numLabel = String(spIdx + 1).padStart(2, '0');
       card.innerHTML = `
         <div>
           <div class="tpl-head">
-            <span class="tpl-icon">📝</span>
             <div>
               <div class="tpl-title-bn">${sp.title}</div>
               <div class="tpl-poet">${sp.createdAt}</div>
             </div>
+            <span class="tpl-index">${numLabel}</span>
           </div>
           <div class="tpl-preview-lines" style="margin-top:8px; white-space:pre-line;">${sp.preview}</div>
         </div>
         <div class="tpl-actions">
-          <button type="button" class="btn-tpl-load">🧲 বোর্ডে লোড করো</button>
-          <button type="button" class="btn-tpl-speak">🔊 শোনো</button>
-          <button type="button" class="btn-mini btn-mini-danger btn-del-saved" style="flex:0 0 36px;">🗑️</button>
+          <button type="button" class="btn-tpl-load">বোর্ডে লোড করুন</button>
+          <button type="button" class="btn-tpl-speak">শুনুন</button>
+          <button type="button" class="btn-mini btn-mini-danger btn-del-saved" style="flex:0 0 36px;" title="মুছে ফেলুন">✕</button>
         </div>
       `;
 
@@ -1396,7 +1399,7 @@
 
   function exportPoemAsImage() {
     if (state.boardTiles.length === 0) {
-      showToast('ছবি ডাউনলোড করার আগে বোর্ডে কিছু শব্দ দিয়ে ছড়া তৈরি করো!');
+      showToast('কার্ড ডাউনলোড করার আগে বোর্ডে কিছু শব্দ দিয়ে ছড়া সাজান');
       return;
     }
 
@@ -1405,24 +1408,24 @@
     const ctx = canvas.getContext('2d');
 
     const width = 1040;
-    const footerHeight = 96;
+    const footerHeight = 102;
 
     // Pre-calculate wrapped rows on the 1040px canvas so no tile ever clips on export
     const exportRows = [];
     lines.forEach(lineObj => {
-      let curX = 56;
+      let curX = 62;
       let currentRow = [];
       lineObj.tiles.forEach((t, idx) => {
-        ctx.font = 'bold 24px "Baloo Da 2", "Hind Siliguri", sans-serif';
+        ctx.font = '600 24px "Noto Serif Bengali", "Hind Siliguri", serif';
         const bnW = ctx.measureText(t.word).width;
         const ph = Engine.transliterate(t.word);
-        ctx.font = '500 13px "Fredoka", sans-serif';
+        ctx.font = '500 12px "Plus Jakarta Sans", sans-serif';
         const phW = state.showPhonetics ? ctx.measureText(ph).width : 0;
-        const boxW = Math.max(bnW, phW) + 28;
-        if (idx > 0 && curX + boxW > width - 56) {
+        const boxW = Math.max(bnW, phW) + 32;
+        if (idx > 0 && curX + boxW > width - 62) {
           exportRows.push(currentRow);
           currentRow = [];
-          curX = 56;
+          curX = 62;
         }
         currentRow.push({ tile: t, ph, boxW });
         curX += boxW + 12;
@@ -1430,86 +1433,114 @@
       if (currentRow.length > 0) exportRows.push(currentRow);
     });
 
-    const contentHeight = Math.max(380, 130 + exportRows.length * 72 + 28);
+    const contentHeight = Math.max(400, 144 + exportRows.length * 74 + 34);
     const height = contentHeight + footerHeight;
     canvas.width = width;
     canvas.height = height;
 
     const grad = ctx.createLinearGradient(0, 0, width, height);
     if (state.boardTheme === 'theme-sky') {
-      grad.addColorStop(0, '#0f172a');
-      grad.addColorStop(1, '#312e81');
+      grad.addColorStop(0, '#131b27');
+      grad.addColorStop(1, '#1e2d40');
     } else if (state.boardTheme === 'theme-meadow') {
-      grad.addColorStop(0, '#e0f2fe');
-      grad.addColorStop(1, '#dcfce7');
+      grad.addColorStop(0, '#f5f8f6');
+      grad.addColorStop(1, '#e8f0eb');
     } else if (state.boardTheme === 'theme-notebook') {
-      grad.addColorStop(0, '#fffdf5');
-      grad.addColorStop(1, '#fef3c7');
+      grad.addColorStop(0, '#fbf6ea');
+      grad.addColorStop(1, '#f3ebd7');
     } else {
-      grad.addColorStop(0, '#eef2ff');
-      grad.addColorStop(1, '#fdf2f8');
+      grad.addColorStop(0, '#fdfcf9');
+      grad.addColorStop(1, '#f4f0e6');
     }
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
     const isDark = state.boardTheme === 'theme-sky';
 
-    // Decorative outer card border
-    ctx.strokeStyle = isDark ? 'rgba(165, 180, 252, 0.35)' : 'rgba(99, 102, 241, 0.25)';
-    ctx.lineWidth = 3;
+    // Double editorial hairline border frame
+    ctx.strokeStyle = isDark ? 'rgba(216, 185, 122, 0.35)' : 'rgba(28, 61, 78, 0.22)';
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(18, 18, width - 36, height - 36, 22);
+    ctx.roundRect(20, 20, width - 40, height - 40, 14);
     ctx.stroke();
 
-    // Header Title
-    ctx.fillStyle = isDark ? '#fde047' : '#312e81';
-    ctx.font = 'bold 32px "Baloo Da 2", "Hind Siliguri", sans-serif';
-    const firstLineText = (lines[0] && lines[0].text) ? lines[0].text.slice(0, 26) : 'আমার বাংলা ছড়া';
-    const title = (elPoemTitleInput && elPoemTitleInput.value.trim()) || 'আমার বাংলা ছড়া';
-    ctx.fillText(`🧲 ${title}`, 52, 72);
+    ctx.strokeStyle = isDark ? 'rgba(216, 185, 122, 0.16)' : 'rgba(28, 61, 78, 0.1)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(27, 27, width - 54, height - 54, 10);
+    ctx.stroke();
+
+    // Header Title + Subtle Editorial Rule
+    ctx.fillStyle = isDark ? '#f3efe6' : '#18202c';
+    ctx.font = '700 30px "Noto Serif Bengali", "Hind Siliguri", serif';
+    const firstLineText = (lines[0] && lines[0].text) ? lines[0].text.slice(0, 26) : 'বাংলা ছড়া';
+    const title = (elPoemTitleInput && elPoemTitleInput.value.trim()) || 'ছড়ার চুম্বক';
+    ctx.fillText(title, 62, 76);
+
+    ctx.fillStyle = isDark ? '#d8b97a' : '#9a7638';
+    ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('BANGLA MAGNETIC POETRY EDITION', 62, 98);
+
+    ctx.strokeStyle = isDark ? 'rgba(216, 185, 122, 0.22)' : 'rgba(207, 198, 182, 0.7)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(62, 112);
+    ctx.lineTo(width - 62, 112);
+    ctx.stroke();
 
     const catColors = {
-      pronoun_people: { bg: '#fff1f2', border: '#f43f5e', text: '#881337' },
-      nature: { bg: '#eff6ff', border: '#3b82f6', text: '#1e3a8a' },
-      animals: { bg: '#fefce8', border: '#eab308', text: '#713f12' },
-      verbs: { bg: '#ecfdf5', border: '#10b981', text: '#064e3b' },
-      adjectives: { bg: '#f5f3ff', border: '#8b5cf6', text: '#4c1d95' },
-      rhythm: { bg: '#fdf2f8', border: '#ec4899', text: '#831843' },
-      objects_food: { bg: '#fff7ed', border: '#f97316', text: '#7c2d92' },
-      endings: { bg: '#fef3c7', border: '#d97706', text: '#78350f' },
-      general: { bg: '#ffffff', border: '#64748b', text: '#1e293b' }
+      pronoun_people: { bg: '#fffdfc', border: '#e5d5d1', accent: '#a64b38', text: '#2a1815' },
+      nature: { bg: '#fcfdfe', border: '#d2dee6', accent: '#275c78', text: '#152936' },
+      animals: { bg: '#fefdfa', border: '#e6dec8', accent: '#9e7427', text: '#2e2412' },
+      verbs: { bg: '#fbfdfc', border: '#cfe0d8', accent: '#2b6350', text: '#142b23' },
+      adjectives: { bg: '#fdfcfe', border: '#dcd6e6', accent: '#5e4b7a', text: '#231b30' },
+      rhythm: { bg: '#fefcfd', border: '#e6d6de', accent: '#8a4663', text: '#2e1721' },
+      objects_food: { bg: '#fefcfa', border: '#e6dad0', accent: '#945735', text: '#2e1d13' },
+      endings: { bg: '#faf6ec', border: '#dfd1b0', accent: '#9a7638', text: '#3a2b12' },
+      general: { bg: '#ffffff', border: '#dcd6ca', accent: '#636e7d', text: '#18202c' }
     };
 
     exportRows.forEach((rowItems, idx) => {
-      let curX = 56;
-      const curY = 114 + idx * 72;
+      let curX = 62;
+      const curY = 136 + idx * 74;
 
       rowItems.forEach(({ tile: t, ph, boxW }) => {
         const boxH = state.showPhonetics ? 54 : 42;
         const col = catColors[t.category] || catColors.general;
 
-        ctx.fillStyle = col.border;
-        ctx.beginPath();
-        ctx.roundRect(curX, curY + 4, boxW, boxH, 10);
-        ctx.fill();
-
+        // Soft ceramic tile drop shadow
+        ctx.save();
+        ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.35)' : 'rgba(24, 32, 44, 0.1)';
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
         ctx.fillStyle = col.bg;
-        ctx.strokeStyle = col.border;
-        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(curX, curY, boxW, boxH, 10);
+        ctx.roundRect(curX, curY, boxW, boxH, 7);
         ctx.fill();
+        ctx.restore();
+
+        // Crisp hairline border
+        ctx.strokeStyle = col.border;
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.roundRect(curX, curY, boxW, boxH, 7);
         ctx.stroke();
 
+        // Left archival pigment stripe
+        ctx.fillStyle = col.accent;
+        ctx.beginPath();
+        ctx.roundRect(curX, curY, 4, boxH, [7, 0, 0, 7]);
+        ctx.fill();
+
         ctx.fillStyle = col.text;
-        ctx.font = 'bold 23px "Baloo Da 2", "Hind Siliguri", sans-serif';
+        ctx.font = '600 22px "Noto Serif Bengali", "Hind Siliguri", serif';
         ctx.textAlign = 'center';
-        ctx.fillText(t.word, curX + boxW / 2, curY + 27);
+        ctx.fillText(t.word, curX + boxW / 2 + 1, curY + 27);
 
         if (state.showPhonetics) {
-          ctx.fillStyle = '#475569';
-          ctx.font = '500 12px "Fredoka", sans-serif';
-          ctx.fillText(ph, curX + boxW / 2, curY + 45);
+          ctx.fillStyle = '#76808f';
+          ctx.font = '500 11.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(ph, curX + boxW / 2 + 1, curY + 45);
         }
 
         ctx.textAlign = 'left';
@@ -1518,58 +1549,54 @@
     });
 
     // =========================================================================
-    // TORONI LLC BRANDED VIRAL FOOTER WATERMARK
+    // TORONI LLC EDITORIAL FOOTER WATERMARK
     // =========================================================================
     const footerTop = height - footerHeight;
-    ctx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.82)';
+    ctx.fillStyle = isDark ? 'rgba(13, 20, 30, 0.65)' : 'rgba(255, 255, 255, 0.72)';
     ctx.beginPath();
-    ctx.roundRect(22, footerTop, width - 44, footerHeight - 20, [0, 0, 18, 18]);
+    ctx.roundRect(28, footerTop, width - 56, footerHeight - 28, [0, 0, 10, 10]);
     ctx.fill();
 
-    // Subtle divider line above footer
-    ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.28)' : 'rgba(99, 102, 241, 0.2)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = isDark ? 'rgba(216, 185, 122, 0.2)' : 'rgba(207, 198, 182, 0.7)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(44, footerTop);
-    ctx.lineTo(width - 44, footerTop);
+    ctx.moveTo(48, footerTop);
+    ctx.lineTo(width - 48, footerTop);
     ctx.stroke();
 
-    // Draw Toroni Sailboat Logo on left of footer
     const logoImg = isDark ? toroniLogoLightImg : toroniLogoDarkImg;
-    let textStartX = 52;
+    let textStartX = 56;
     if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-      const logoH = 56;
+      const logoH = 52;
       const logoW = Math.round(logoImg.naturalWidth * (logoH / logoImg.naturalHeight));
-      ctx.drawImage(logoImg, 48, footerTop + 11, logoW, logoH);
-      textStartX = 48 + logoW + 16;
+      ctx.drawImage(logoImg, 54, footerTop + 11, logoW, logoH);
+      textStartX = 54 + logoW + 16;
     }
 
-    // Tagline next to Toroni Logo
-    ctx.fillStyle = isDark ? '#f8fafc' : '#1e1b4b';
-    ctx.font = 'bold 20px "Baloo Da 2", "Hind Siliguri", sans-serif';
+    ctx.fillStyle = isDark ? '#f3efe6' : '#18202c';
+    ctx.font = '600 19px "Noto Serif Bengali", "Hind Siliguri", serif';
     ctx.fillText(BRAND.exportFooterTaglineBn || 'ছড়ার চুম্বক • Toroni LLC', textStartX, footerTop + 34);
 
-    ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
-    ctx.font = '500 14px "Fredoka", sans-serif';
-    ctx.fillText('Interactive Bangla Magnetic Word Kit for Kids — Create & listen online!', textStartX, footerTop + 56);
+    ctx.fillStyle = isDark ? '#a6b4c7' : '#626e7c';
+    ctx.font = '500 13px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('Interactive Bangla Magnetic Poetry Studio by Toroni LLC', textStartX, footerTop + 55);
 
-    // Website Pill on Right (toronillc.com)
-    const siteLabel = `🌐 ${BRAND.exportFooterUrl || 'toronillc.com'}`;
-    ctx.font = 'bold 17px "Fredoka", sans-serif';
+    const siteLabel = BRAND.exportFooterUrl || 'toronillc.com';
+    ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
     const pillTextW = ctx.measureText(siteLabel).width;
-    const pillW = pillTextW + 34;
-    const pillH = 38;
-    const pillX = width - 48 - pillW;
-    const pillY = footerTop + 20;
+    const pillW = pillTextW + 38;
+    const pillH = 36;
+    const pillX = width - 54 - pillW;
+    const pillY = footerTop + 19;
 
-    ctx.fillStyle = isDark ? '#4f46e5' : '#312e81';
+    ctx.fillStyle = isDark ? '#d8b97a' : '#1c3d4e';
     ctx.beginPath();
-    ctx.roundRect(pillX, pillY, pillW, pillH, 19);
+    ctx.roundRect(pillX, pillY, pillW, pillH, 8);
     ctx.fill();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = isDark ? '#131b27' : '#ffffff';
     ctx.textAlign = 'center';
-    ctx.fillText(siteLabel, pillX + pillW / 2, pillY + 25);
+    ctx.fillText(siteLabel, pillX + pillW / 2, pillY + 23);
     ctx.textAlign = 'left';
 
     const safeFileName = firstLineText.replace(/[^\u0980-\u09FFa-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') || 'bangla_chhora';
@@ -1577,7 +1604,7 @@
     link.download = `Toroni_${safeFileName}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
-    showToast('📸 Toroni ব্র্যান্ডেড ছড়ার কার্ড ডাউনলোড হয়েছে!');
+    showToast('Toroni ব্র্যান্ডেড ছড়ার কার্ড ডাউনলোড হয়েছে');
   }
 
   function renderTemplatesModal() {
@@ -1585,25 +1612,26 @@
     if (!grid) return;
     grid.innerHTML = '';
 
-    (DATA.poems || []).forEach(poem => {
+    (DATA.poems || []).forEach((poem, pIndex) => {
       const card = document.createElement('div');
       card.className = 'template-card';
       const previewLines = poem.lines.slice(0, 4).map(l => l.words.join(' ')).join('<br/>');
+      const numLabel = String(pIndex + 1).padStart(2, '0');
 
       card.innerHTML = `
         <div>
           <div class="tpl-head">
-            <span class="tpl-icon">${poem.icon || '📜'}</span>
             <div>
               <div class="tpl-title-bn">${poem.title_bn}</div>
               <div class="tpl-poet">${poem.poet}</div>
             </div>
+            <span class="tpl-index">${numLabel}</span>
           </div>
           <div class="tpl-preview-lines" style="margin-top:8px;">${previewLines}</div>
         </div>
         <div class="tpl-actions">
-          <button type="button" class="btn-tpl-load">🧲 বোর্ডে সাজাও</button>
-          <button type="button" class="btn-tpl-speak">🔊 শোনো</button>
+          <button type="button" class="btn-tpl-load">বোর্ডে সাজান</button>
+          <button type="button" class="btn-tpl-speak">শুনুন</button>
         </div>
       `;
 
@@ -1799,7 +1827,7 @@
         }
         renderBoard();
         renderInspector();
-        if (!changed) showToast('🤝 সব লাইনের কর্তা ও ক্রিয়া ইতিমধ্যে মিল আছে!');
+        if (!changed) showToast('সব পঙ্‌ক্তির কর্তা ও ক্রিয়া ইতিমধ্যে সামঞ্জস্যপূর্ণ');
         if (elMoreDropdown) elMoreDropdown.classList.add('hidden');
       });
     }
@@ -1821,7 +1849,7 @@
       state.currentCursorLine += 1;
       state.smartOffset = 0;
       if (state.activeCategory === 'smart') renderWordBrowser();
-      showToast(`↵ নতুন লাইন (${state.currentCursorLine + 1} নং লাইন)`);
+      showToast(`নতুন পঙ্‌ক্তি (${state.currentCursorLine + 1} নং লাইন)`);
     });
 
     elBtnPlayPoem.addEventListener('click', playBoardPoemAloud);
@@ -1869,7 +1897,7 @@
     document.getElementById('btnClearBoard').addEventListener('click', () => {
       if (state.boardTiles.length === 0) return;
       if (state.boardTiles.length > 1) {
-        const ok = window.confirm('তুমি কি পুরো বোর্ডের সবগুলো শব্দ মুছে ফেলতে চাও?\n(একটি শব্দ মুছতে চাইলে "⌫ শব্দ মুছুন" বাটনে ক্লিক করো।)');
+        const ok = window.confirm('আপনি কি পুরো বোর্ডের সবগুলো শব্দ মুছে ফেলতে চান?\n(একটি শব্দ মুছতে চাইলে "মুছুন" বাটনে ক্লিক করুন।)');
         if (!ok) return;
       }
       pushUndo();
@@ -2052,7 +2080,7 @@
         if (checkoutUrl) {
           openExternalWithParentGate(checkoutUrl, 'Toroni Printable Magnet Kit');
         } else {
-          showToast('🖨️ প্রিন্টেবল ম্যাগনেট শিট শীঘ্রই আসছে! আপাতত toronillc.com দেখুন।', 3400);
+          showToast('প্রিন্টেবল ম্যাগনেট শিট শীঘ্রই আসছে — আপাতত toronillc.com দেখুন', 3400);
           openExternalWithParentGate(BRAND.websiteUrl || 'https://toronillc.com', 'toronillc.com');
         }
       });
@@ -2128,7 +2156,7 @@
       if (addDirectly) {
         addWordToBoard(w, { category: c, isEnding: c === 'endings' });
       }
-      showToast(`➕ "${w}" (${p}) যোগ হয়েছে!`);
+      showToast(`"${w}" (${p}) শব্দভাণ্ডারে যুক্ত হয়েছে`);
     });
   }
 

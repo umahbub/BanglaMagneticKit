@@ -620,7 +620,7 @@
       }
     }
 
-    let contextHint = '✨ ছড়া শুরু করার জনপ্রিয় শব্দ (Popular Starter Words)';
+    let contextHint = 'ছড়া শুরু করার জনপ্রিয় শব্দ (Starter Words)';
 
     // CASE 1: Current line is empty -> Suggest Line Starters + Pronouns + Nature
     if (activeLineTiles.length === 0) {
@@ -633,7 +633,7 @@
       (DATA.starters || []).forEach(w => addCandidate(w));
 
       if (prevLineLastWord) {
-        contextHint = `✨ নতুন লাইনের শব্দ (আগের লাইনের শেষ শব্দ: "${prevLineLastWord}")`;
+        contextHint = `নতুন পঙ্‌ক্তির শব্দ (পূর্ববর্তী শেষ শব্দ: "${prevLineLastWord}")`;
         const rhymes = findRhymes(prevLineLastWord, DATA.words, 8);
         rhymes.forEach(r => addCandidate(r.word, r.category));
       }
@@ -645,7 +645,7 @@
       const lineWords = activeLineTiles.map(t => t.word);
       const lineSubj = detectLineSubject(lineWords) || 'সে';
 
-      contextHint = `✨ "${lastW}"-এর পরের সম্ভাব্য শব্দ (Suggested next words after "${lastW}")`;
+      contextHint = `"${lastW}"-এর পরের সম্ভাব্য শব্দ`;
 
       // 1. Direct Bigram transitions from bangla_choRar_shobdo.xlsx
       if (bigrams[lastW]) {
