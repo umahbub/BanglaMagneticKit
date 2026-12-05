@@ -102,6 +102,7 @@ body {
   background-size: 22px 22px;
   color: var(--ink-primary);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
@@ -109,6 +110,13 @@ body {
   user-select: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select,
+input {
+  touch-action: manipulation;
 }
 
 /* Subtle Custom Scrollbars */
@@ -2346,38 +2354,114 @@ body.theme-sky .board-tile.selected {
   color: var(--brand-sage);
 }
 
-/* Mobile Panel Switcher — Hidden on Desktop (> 960px) */
-.mobile-panel-switcher {
+/* Mobile-Only Controls — Hidden on Desktop (> 960px) */
+.mobile-panel-switcher,
+.mobile-meaning-strip {
   display: none;
 }
 
 /* ==========================================================================
-   TABLET & MOBILE RESPONSIVE DESIGN
+   TABLET & MOBILE RESPONSIVE DESIGN (OPTIMIZED FOR TOUCH & SMALL SCREENS)
    ========================================================================== */
 @media (max-width: 960px) {
   .workspace-grid {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 10px 12px 18px;
+    gap: 8px;
+    padding: 8px 10px max(18px, env(safe-area-inset-bottom));
     min-height: auto;
   }
 
+  /* 1. Writing Board First */
   .board-and-inspector {
     order: 1;
     height: auto;
     min-height: 0;
+    gap: 8px;
   }
 
   .magnetic-board-container {
-    height: 40vh;
-    min-height: 240px;
-    max-height: 360px;
+    height: 38vh;
+    height: 38dvh;
+    min-height: 230px;
+    max-height: 350px;
     flex: none;
   }
 
-  .mobile-panel-switcher {
+  /* 2. Instant Mobile Selected-Word & Bilingual Meaning Bar */
+  .mobile-meaning-strip {
     order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 11px;
+    background: var(--surface-paper);
+    border: 1px solid var(--border-hairline);
+    border-left: 3px solid var(--brand-primary);
+    border-radius: 10px;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .mob-strip-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mob-strip-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mob-strip-word {
+    font-family: var(--font-bn-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .mob-strip-phon {
+    font-family: var(--font-en);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .mob-strip-meaning {
+    font-family: var(--font-bn-body);
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    line-height: 1.35;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .btn-mob-strip-inspect {
+    padding: 6px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(28, 61, 78, 0.25);
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-family: var(--font-bn-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    min-height: 34px;
+  }
+
+  /* 3. Two-Tab Panel Switcher */
+  .mobile-panel-switcher {
+    order: 3;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
@@ -2393,7 +2477,8 @@ body.theme-sky .board-tile.selected {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    padding: 8px 10px;
+    min-height: 38px;
+    padding: 7px 10px;
     border-radius: 7px;
     border: 1px solid transparent;
     background: transparent;
@@ -2429,19 +2514,27 @@ body.theme-sky .board-tile.selected {
     color: #6b5328;
   }
 
+  /* 4. Lexicon & Inspector Panels Underneath */
   .word-browser-panel {
-    order: 3;
-    height: 44vh;
-    min-height: 290px;
-    max-height: 420px;
+    order: 4;
+    height: 46vh;
+    height: 46dvh;
+    min-height: 310px;
+    max-height: 460px;
   }
 
   .word-inspector-sidebar {
-    order: 3;
+    order: 4;
     display: none;
-    height: 44vh;
-    min-height: 290px;
-    max-height: 420px;
+    height: auto;
+    min-height: 300px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .word-inspector-sidebar .inspector-active,
+  .word-inspector-sidebar .sidebar-panes-scroll {
+    overflow: visible;
   }
 
   .workspace-grid.mob-view-inspector .word-browser-panel {
@@ -2451,6 +2544,34 @@ body.theme-sky .board-tile.selected {
   .workspace-grid.mob-view-inspector .word-inspector-sidebar {
     display: flex;
   }
+
+  /* Comfortable Touch Targets on Tablets & Phones */
+  .cat-tab,
+  .btn-cat-drawer-toggle,
+  .insp-tab {
+    min-height: 34px;
+  }
+
+  .subj-pill,
+  .conj-chip,
+  .inflection-chip {
+    min-height: 34px;
+    padding: 6px 11px;
+  }
+
+  .sym-tile,
+  .btn-newline {
+    min-height: 34px;
+    padding: 5px 11px;
+  }
+
+  .letter-btn {
+    min-width: 30px;
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (max-width: 640px) {
@@ -2458,19 +2579,29 @@ body.theme-sky .board-tile.selected {
     display: none !important;
   }
 
+  /* Sticky Compact Header with Single-Row Scrollable Action Pills */
   .app-header {
-    padding: 8px 10px;
-    gap: 8px;
-    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: max(7px, env(safe-area-inset-top)) 10px 7px;
+    gap: 7px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logo-magnet {
+    gap: 9px;
   }
 
   .toroni-logo-badge {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
   }
 
   .logo-texts h1 {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
   }
 
   .brand-divider,
@@ -2479,67 +2610,132 @@ body.theme-sky .board-tile.selected {
   }
 
   .by-toroni-tag {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
+    margin-top: 1px;
   }
 
   .header-controls {
-    gap: 5px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
     width: 100%;
-    justify-content: space-between;
+    padding-bottom: 1px;
+  }
+  .header-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header-controls > .btn-action,
+  .header-controls > .more-menu-wrap {
+    flex: 0 0 auto;
   }
 
   .btn-action {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 5px 8px;
+    min-height: 34px;
+    padding: 5px 10px;
     font-size: 0.78rem;
-    border-radius: 7px;
+    border-radius: 8px;
+    white-space: nowrap;
   }
 
+  /* Native Bottom-Sheet Style Options Menu on Mobile */
   .more-options-dropdown {
     position: fixed;
-    top: 90px;
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
     left: 10px;
     right: 10px;
     width: auto;
-    max-width: calc(100vw - 20px);
+    max-width: none;
+    max-height: 78dvh;
+    overflow-y: auto;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 -8px 36px rgba(20, 28, 38, 0.25), 0 0 0 100vmax rgba(20, 28, 38, 0.32);
+    z-index: 220;
   }
 
-  .board-toolbar {
-    padding: 7px 8px;
+  .dropdown-theme-row {
+    flex-direction: column;
+    align-items: stretch;
     gap: 6px;
   }
 
-  .toolbar-play-group,
-  .toolbar-actions-group {
-    gap: 5px;
+  .theme-switcher {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     width: 100%;
-    justify-content: space-between;
   }
 
-  .btn-play-poem {
-    padding: 5px 12px;
-    font-size: 0.82rem;
+  .theme-btn {
+    min-height: 32px;
+    padding: 4px 4px;
+    text-align: center;
+  }
+
+  /* Clean 2-Row Board Toolbar: Row 1 = Play + Mode, Row 2 = 6-Col Icon+Label Grid */
+  .board-toolbar {
+    padding: 7px 8px;
+    gap: 7px;
+    border-radius: 11px;
+  }
+
+  .toolbar-play-group {
+    gap: 6px;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+
+  .btn-play-poem,
+  .btn-stop-poem {
+    min-height: 38px;
+    padding: 6px 13px;
+    font-size: 0.84rem;
+    flex-shrink: 0;
   }
 
   .speed-select {
     flex: 1;
-    padding: 4px 7px;
-    font-size: 0.76rem;
+    min-height: 38px;
+    padding: 5px 8px;
+    font-size: 0.8rem;
     min-width: 0;
   }
 
-  .btn-tool {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 5px 6px;
-    font-size: 0.74rem;
+  .toolbar-actions-group {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
   }
 
+  .btn-tool {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 5px 2px;
+    font-size: 0.66rem;
+    line-height: 1.1;
+    border-radius: 8px;
+  }
+
+  .btn-tool .ui-icon-sm {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Board Sizing & Touch-Friendly Tiles */
   .magnetic-board-container {
-    border-radius: 12px;
-    height: 37vh;
-    min-height: 220px;
+    border-radius: 11px;
+    height: 35vh;
+    height: 35dvh;
+    min-height: 215px;
+    max-height: 300px;
   }
 
   .board-line-guide {
@@ -2548,7 +2744,7 @@ body.theme-sky .board-tile.selected {
   }
 
   .board-tile {
-    padding: 4px 10px 4px 11px;
+    padding: 5px 10px 5px 11px;
     border-radius: 6px;
     border-left-width: 3px;
   }
@@ -2561,12 +2757,34 @@ body.theme-sky .board-tile.selected {
     font-size: 0.64rem;
   }
 
+  .tile-delete-x {
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
+  }
+
+  .magnet-tile {
+    padding: 5px 8px 5px 10px;
+  }
+
+  .tile-speak-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .word-tray {
+    padding: 8px;
+    gap: 7px;
+  }
+
   .board-empty-state {
     padding: 16px;
   }
 
   .board-empty-state h3 {
-    font-size: 1.06rem;
+    font-size: 1.04rem;
   }
 
   .empty-actions {
@@ -2576,13 +2794,13 @@ body.theme-sky .board-tile.selected {
   }
 
   .live-narration-bar {
-    width: calc(100% - 20px);
+    width: calc(100% - 16px);
     padding: 8px 12px;
     bottom: 8px;
   }
 
   .narration-bn {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .narration-en {
@@ -2591,23 +2809,38 @@ body.theme-sky .board-tile.selected {
 
   .board-toast {
     width: max-content;
-    max-width: calc(100% - 20px);
+    max-width: calc(100% - 16px);
     font-size: 0.78rem;
     padding: 6px 12px;
     text-align: center;
   }
 
-  .modal-backdrop {
-    padding: 8px;
+  /* Prevent iOS Auto-Zoom on Inputs (16px minimum) */
+  #wordSearchInput,
+  .form-row input,
+  .form-row select,
+  .gate-input {
+    font-size: 16px;
   }
 
-  .modal-card {
-    max-height: 92vh;
-    border-radius: 12px;
+  /* Native Bottom-Sheet Modals on Small Phones */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal-card,
+  .modal-card.modal-large {
+    max-width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .modal-header {
-    padding: 12px 14px;
+    padding: 13px 15px;
   }
 
   .modal-header h2 {
@@ -2615,12 +2848,23 @@ body.theme-sky .board-tile.selected {
   }
 
   .modal-body {
-    padding: 14px;
+    padding: 14px 15px 18px;
+  }
+
+  .templates-grid,
+  .saved-poems-list,
+  .toroni-cards-grid {
+    grid-template-columns: 1fr;
   }
 
   .template-mode-bar {
     flex-wrap: wrap;
     gap: 6px;
+  }
+
+  .radio-pill {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .form-row-2col {
@@ -2631,5 +2875,25 @@ body.theme-sky .board-tile.selected {
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
+  }
+
+  .toroni-hero-actions {
+    flex-direction: column;
+  }
+
+  .toroni-hero-actions > button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn-tool {
+    font-size: 0.6rem;
+    min-height: 42px;
+  }
+
+  .mob-switch-btn {
+    font-size: 0.82rem;
+    padding: 6px 6px;
   }
 }

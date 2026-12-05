@@ -10,7 +10,10 @@
     gtag('config', 'GT-WKGRLDCH');
   </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <!-- Strip Referer header so cloud Bangla TTS audio streams work reliably on GitHub Pages -->
   <meta name="referrer" content="no-referrer" />
   <title>ছড়ার চুম্বক | Bangla Magnetic Poetry Studio by Toroni LLC</title>
@@ -246,7 +249,7 @@
           </button>
           <button id="btnUndo" class="btn-tool" title="আগের ধাপ (Undo)">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-            <span class="hide-on-mobile">Undo</span>
+            <span>Undo</span>
           </button>
           <button id="btnDeleteSelectedWord" class="btn-tool btn-delete-one" title="নির্বাচিত বা শেষের শব্দটি মুছুন (Delete selected or last word)">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
@@ -262,7 +265,7 @@
           </button>
           <button id="btnClearBoard" class="btn-tool btn-danger" title="পুরো বোর্ড খালি করুন (Clear entire board)">
             <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            <span class="hide-on-mobile">খালি</span>
+            <span>খালি</span>
           </button>
         </div>
       </div>
@@ -308,6 +311,20 @@
       </div>
 
     </section>
+
+    <!-- MOBILE ONLY: Instant Selected-Word & Bilingual Meaning Bar -->
+    <div id="mobileMeaningStrip" class="mobile-meaning-strip hidden" aria-live="polite">
+      <div class="mob-strip-left">
+        <div class="mob-strip-head">
+          <span id="mobStripWord" class="mob-strip-word">চাঁদ</span>
+          <span id="mobStripPhon" class="mob-strip-phon">/chaand/</span>
+        </div>
+        <div id="mobStripMeaning" class="mob-strip-meaning"></div>
+      </div>
+      <button type="button" id="btnMobStripInspect" class="btn-mob-strip-inspect">
+        রূপ ও ছন্দ &rarr;
+      </button>
+    </div>
 
     <!-- MOBILE ONLY: Quick Switcher between Word Lexicon & Word Options -->
     <div class="mobile-panel-switcher" id="mobilePanelSwitcher" role="tablist" aria-label="Mobile Panel Switcher">

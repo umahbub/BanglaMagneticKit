@@ -99,6 +99,11 @@
   const elBtnMobTabWords = document.getElementById('btnMobTabWords');
   const elBtnMobTabInspector = document.getElementById('btnMobTabInspector');
   const elMobSelectedWordBadge = document.getElementById('mobSelectedWordBadge');
+  const elMobileMeaningStrip = document.getElementById('mobileMeaningStrip');
+  const elMobStripWord = document.getElementById('mobStripWord');
+  const elMobStripPhon = document.getElementById('mobStripPhon');
+  const elMobStripMeaning = document.getElementById('mobStripMeaning');
+  const elBtnMobStripInspect = document.getElementById('btnMobStripInspect');
   const elWordTray = document.getElementById('wordTray');
   const elWordCountBadge = document.getElementById('wordCountBadge');
   const elWordSearchInput = document.getElementById('wordSearchInput');
@@ -384,6 +389,7 @@
       if (e.target.closest('.tile-speak-btn')) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
 
+      const isTouch = e.pointerType === 'touch';
       startX = e.clientX;
       startY = e.clientY;
       hasMoved = false;
@@ -391,6 +397,14 @@
       const onPointerMove = (moveEv) => {
         const dx = moveEv.clientX - startX;
         const dy = moveEv.clientY - startY;
+        if (isTouch) {
+          // On touchscreens, preserve smooth native scrolling inside the word tray;
+          // moving > 10px cancels tap-to-add instead of spawning an accidental drag ghost.
+          if (Math.hypot(dx, dy) > 10) {
+            hasMoved = true;
+          }
+          return;
+        }
         if (!hasMoved && Math.hypot(dx, dy) > 8) {
           hasMoved = true;
           ghostEl = document.createElement('div');
@@ -435,6 +449,19 @@
 
       const onPointerUp = (upEv) => {
         cleanupDrag();
+
+        if (isTouch) {
+          if (hasMoved) return; // User scrolled the lexicon tray
+          if (isEnding) {
+            const targetId = state.selectedTileId || (state.boardTiles.length > 0 ? state.boardTiles[state.boardTiles.length - 1].id : null);
+            if (targetId) {
+              fuseEndingOntoTile(targetId, word);
+              return;
+            }
+          }
+          addWordToBoard(word, { category, isEnding });
+          return;
+        }
 
         if (hasMoved) {
           const boardRect = elBoard.getBoundingClientRect();
@@ -595,6 +622,17 @@
 
     renderBoard();
     renderInspector();
+
+    // Keep newly added tile smoothly scrolled into view (especially helpful on mobile!)
+    if (elBoard && newTile) {
+      const tileTop = newTile.y;
+      const tileBottom = newTile.y + getLineHeight();
+      if (tileTop < elBoard.scrollTop + 8) {
+        elBoard.scrollTo({ top: Math.max(0, tileTop - 12), behavior: 'smooth' });
+      } else if (tileBottom > elBoard.scrollTop + elBoard.clientHeight - 10) {
+        elBoard.scrollTo({ top: Math.max(0, tileBottom - elBoard.clientHeight + 16), behavior: 'smooth' });
+      }
+    }
 
     // Update smart next-word suggestions automatically!
     if (state.activeCategory === 'smart') {
@@ -989,6 +1027,36 @@
     if (elBtnMobTabInspector) {
       elBtnMobTabInspector.classList.toggle('active', state.mobileTab === 'inspector');
     }
+    syncMobileMeaningStrip();
+  }
+
+  function syncMobileMeaningStrip() {
+    if (!elMobileMeaningStrip) return;
+    const tile = state.boardTiles.find(t => t.id === state.selectedTileId);
+    if (!tile || state.mobileTab === 'inspector') {
+      elMobileMeaningStrip.classList.add('hidden');
+      return;
+    }
+    const ph = Engine.transliterate(tile.word);
+    if (elMobStripWord) elMobStripWord.textContent = tile.word;
+    if (elMobStripPhon) elMobStripPhon.textContent = `/${ph}/`;
+    if (elMobStripMeaning) {
+      if (state.showMeanings && Engine.getWordMeaning) {
+        const m = Engine.getWordMeaning(tile.word, tile.baseWord, tile.ending);
+        if (m && (m.bn || m.en)) {
+          const parts = [m.bn, m.en].filter(Boolean);
+          elMobStripMeaning.textContent = parts.join(' · ');
+          elMobStripMeaning.classList.remove('hidden');
+        } else {
+          elMobStripMeaning.textContent = '';
+          elMobStripMeaning.classList.add('hidden');
+        }
+      } else {
+        elMobStripMeaning.textContent = '';
+        elMobStripMeaning.classList.add('hidden');
+      }
+    }
+    elMobileMeaningStrip.classList.remove('hidden');
   }
 
   // ==========================================================================
@@ -1008,11 +1076,13 @@
     if (!tile) {
       elInspectorPlaceholder.classList.remove('hidden');
       elInspectorActive.classList.add('hidden');
+      syncMobileMeaningStrip();
       return;
     }
 
     elInspectorPlaceholder.classList.add('hidden');
     elInspectorActive.classList.remove('hidden');
+    syncMobileMeaningStrip();
 
     const ph = Engine.transliterate(tile.word);
     elInspCategoryBadge.textContent = CATEGORY_LABELS[tile.category] || 'শব্দ';
@@ -2040,14 +2110,19 @@
     if (elBtnMobTabInspector) {
       elBtnMobTabInspector.addEventListener('click', () => setMobileActiveTab('inspector'));
     }
+    if (elBtnMobStripInspect) {
+      elBtnMobStripInspect.addEventListener('click', () => setMobileActiveTab('inspector'));
+    }
 
     let resizeTimer = null;
-    window.addEventListener('resize', () => {
+    const handleViewportChange = () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         renderBoard();
       }, 120);
-    });
+    };
+    window.addEventListener('resize', handleViewportChange);
+    window.addEventListener('orientationchange', handleViewportChange);
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
