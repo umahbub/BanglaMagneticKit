@@ -1245,6 +1245,70 @@ body.show-phonetics .tile-phonetic {
   background: var(--brand-primary-hover);
 }
 
+/* Editorial Bilingual Word Meaning Card inside Inspector */
+body:not(.show-meanings) .insp-meaning-box {
+  display: none !important;
+}
+
+.insp-meaning-box {
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meaning-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  line-height: 1.4;
+}
+
+.meaning-lang-tag {
+  font-family: var(--font-bn-body);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  background: var(--brand-primary-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  min-width: 38px;
+  text-align: center;
+}
+
+.meaning-lang-tag.meaning-lang-en {
+  font-family: var(--font-en);
+  letter-spacing: 0.05em;
+  color: var(--brand-terracotta);
+  background: var(--brand-terracotta-soft);
+}
+
+.meaning-text-bn {
+  font-family: var(--font-bn-display);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.meaning-text-en {
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.meaning-note {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  border-top: 1px dashed var(--border-hairline);
+  padding-top: 4px;
+  margin-top: 1px;
+}
+
 .insp-mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

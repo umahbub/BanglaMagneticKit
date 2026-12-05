@@ -920,6 +920,172 @@
     if (callbacks.onDone) callbacks.onDone();
   }
 
+  /**
+   * BILINGUAL WORD MEANING LOOKUP (English + Simple Bangla)
+   * Supports direct lookup in window.BANGLA_WORD_MEANINGS, custom user words,
+   * fused noun/case suffixes, and conjugated verb forms.
+   */
+  const SUFFIX_GLOSSES = [
+    { suf: 'গুলোতে', en: 'in/on the (plural)', bn: 'একাধিকটিতে (অধিকরণ)' },
+    { suf: 'গুলোয়', en: 'in/on the (plural)', bn: 'একাধিকটিতে' },
+    { suf: 'গুলো', en: 'the ... (plural)', bn: 'একাধিক (বহুবচন)' },
+    { suf: 'গুলি', en: 'the ... (plural)', bn: 'একাধিক (বহুবচন)' },
+    { suf: 'দেরকে', en: 'to ... (plural)', bn: 'বহুবচন (কর্মকারক)' },
+    { suf: 'দের', en: 'of ... (plural)', bn: 'বহুবচন (সম্বন্ধ)' },
+    { suf: 'খানা', en: 'the piece/one', bn: 'নির্দিষ্ট একটি' },
+    { suf: 'খানি', en: 'the little one', bn: 'নির্দিষ্ট ছোটটি' },
+    { suf: 'টাতে', en: 'in/on the', bn: 'নির্দিষ্টটিতে' },
+    { suf: 'টায়', en: 'in/on the', bn: 'নির্দিষ্টটিতে' },
+    { suf: 'টার', en: 'of the', bn: 'নির্দিষ্টটির' },
+    { suf: 'টির', en: 'of the', bn: 'নির্দিষ্টটির' },
+    { suf: 'টা', en: 'the (specific)', bn: 'নির্দিষ্ট একটি' },
+    { suf: 'টি', en: 'the (specific)', bn: 'নির্দিষ্ট একটি' },
+    { suf: 'েরা', en: 'plural (people)', bn: 'বহুবচন' },
+    { suf: 'রা', en: 'plural (people)', bn: 'বহুবচন' },
+    { suf: 'য়ের', en: 'of / belonging to', bn: 'সম্বন্ধ (-এর)' },
+    { suf: 'ের', en: 'of / belonging to', bn: 'সম্বন্ধ (-এর)' },
+    { suf: 'র', en: 'of / belonging to', bn: 'সম্বন্ধ (-র)' },
+    { suf: 'কে', en: 'to / for', bn: 'প্রতি / কর্ম (-কে)' },
+    { suf: 'েতে', en: 'in / at / on', bn: 'মধ্যে / স্থানে (-তে)' },
+    { suf: 'তে', en: 'in / at / to', bn: 'মধ্যে / স্থানে (-তে)' },
+    { suf: 'য়ে', en: 'in / at / by', bn: 'মধ্যে / করে (-য়ে)' },
+    { suf: 'ে', en: 'in / at / on', bn: 'মধ্যে / স্থানে (-এ)' }
+  ];
+
+  const VERB_ENDING_GLOSSES = [
+    { suf: 'চ্ছিলাম', en: 'was ...-ing (I)', bn: 'চলমান অতীত (আমি)' },
+    { suf: 'চ্ছিলে', en: 'were ...-ing (you)', bn: 'চলমান অতীত (তুমি)' },
+    { suf: 'চ্ছিল', en: 'was ...-ing (he/she)', bn: 'চলমান অতীত (সে)' },
+    { suf: 'ছিলাম', en: 'was ...-ing / had ... (I)', bn: 'অতীত কাল (আমি)' },
+    { suf: 'ছিলে', en: 'were ...-ing / had ... (you)', bn: 'অতীত কাল (তুমি)' },
+    { suf: 'ছিল', en: 'was ...-ing / had ... (he/she)', bn: 'অতীত কাল (সে)' },
+    { suf: 'ছিলেন', en: 'was ...-ing (formal)', bn: 'অতীত কাল (আপনি)' },
+    { suf: 'চ্ছি', en: 'am ...-ing (I)', bn: 'চলমান বর্তমান (আমি)' },
+    { suf: 'চ্ছো', en: 'are ...-ing (you)', bn: 'চলমান বর্তমান (তুমি)' },
+    { suf: 'চ্ছে', en: 'is ...-ing (he/she)', bn: 'চলমান বর্তমান (সে)' },
+    { suf: 'চ্ছেন', en: 'is ...-ing (formal)', bn: 'চলমান বর্তমান (আপনি)' },
+    { suf: 'ছি', en: 'am ...-ing / have ... (I)', bn: 'বর্তমান / পুরাঘটিত (আমি)' },
+    { suf: 'ছো', en: 'are ...-ing (you)', bn: 'বর্তমান / পুরাঘটিত (তুমি)' },
+    { suf: 'ছিস', en: 'are ...-ing (tu)', bn: 'বর্তমান / পুরাঘটিত (তুই)' },
+    { suf: 'ছে', en: 'is ...-ing / has ... (he/she)', bn: 'বর্তমান / পুরাঘটিত (সে)' },
+    { suf: 'ছেন', en: 'is ...-ing (formal)', bn: 'বর্তমান / পুরাঘটিত (আপনি)' },
+    { suf: 'লাম', en: 'past tense (I)', bn: 'সাধারণ অতীত (আমি)' },
+    { suf: 'লেন', en: 'past tense (formal)', bn: 'সাধারণ অতীত (আপনি)' },
+    { suf: 'লে', en: 'past / if (you)', bn: 'অতীত বা শর্ত (তুমি)' },
+    { suf: 'লো', en: 'past tense (he/she)', bn: 'সাধারণ অতীত (সে)' },
+    { suf: 'ল', en: 'past tense (he/she)', bn: 'সাধারণ অতীত (সে)' },
+    { suf: 'বেন', en: 'will ... (formal)', bn: 'ভবিষ্যৎ কাল (আপনি)' },
+    { suf: 'বো', en: 'will ... (I)', bn: 'ভবিষ্যৎ কাল (আমি)' },
+    { suf: 'বে', en: 'will ... (you/he/she)', bn: 'ভবিষ্যৎ কাল (তুমি/সে)' },
+    { suf: 'বি', en: 'will ... (tu)', bn: 'ভবিষ্যৎ কাল (তুই)' },
+    { suf: 'ব', en: 'will ... (I)', bn: 'ভবিষ্যৎ কাল (আমি)' },
+    { suf: 'েন', en: 'present (formal)', bn: 'বর্তমান কাল (আপনি)' },
+    { suf: 'ি', en: 'present (I)', bn: 'বর্তমান কাল (আমি)' },
+    { suf: 'ো', en: 'present (you)', bn: 'বর্তমান কাল (তুমি)' }
+  ];
+
+  function getWordMeaning(word, baseWord = '', ending = '') {
+    const dict = window.BANGLA_WORD_MEANINGS || {};
+    const raw = (word || '').trim();
+    if (raw && dict[raw]) {
+      return { en: dict[raw].e, bn: dict[raw].b, note: '' };
+    }
+    const clean = raw.replace(/[।,!?"'—–\-]/g, '').trim();
+    if (!clean) return null;
+
+    // 1. Check custom word metadata first (if user supplied meanings)
+    const dataWords = (window.BANGLA_KIT_DATA && window.BANGLA_KIT_DATA.words) || [];
+    const customMatch = dataWords.find(item => item.w === clean && (item.m_en || item.m_bn));
+    if (customMatch) {
+      return {
+        en: customMatch.m_en || '',
+        bn: customMatch.m_bn || '',
+        note: ''
+      };
+    }
+
+    // 2. Direct exact match in built-in dictionary
+    if (dict[clean]) {
+      return { en: dict[clean].e, bn: dict[clean].b, note: '' };
+    }
+
+    // 3. Explicit baseWord + ending composition (from tile fusion)
+    const cleanBase = (baseWord || '').replace(/[।,!?"'—–\-]/g, '').trim();
+    if (cleanBase && cleanBase !== clean && dict[cleanBase]) {
+      const endGloss = ending
+        ? SUFFIX_GLOSSES.find(s => s.suf === ending || ending.endsWith(s.suf))
+        : null;
+      const enPart = endGloss ? `${dict[cleanBase].e} (${endGloss.en})` : dict[cleanBase].e;
+      const bnPart = endGloss ? `${dict[cleanBase].b} (${endGloss.bn})` : dict[cleanBase].b;
+      return {
+        en: enPart,
+        bn: bnPart,
+        note: ending ? `${cleanBase} + -${ending}` : `মূল শব্দ: ${cleanBase}`
+      };
+    }
+
+    // 4. Known verb surface -> root lookup
+    const mappedRoot = SURFACE_TO_VERB_ROOT[clean];
+    if (mappedRoot && dict[mappedRoot]) {
+      const vGloss = VERB_ENDING_GLOSSES.find(v => clean.length > v.suf.length && clean.endsWith(v.suf));
+      return {
+        en: vGloss ? `${dict[mappedRoot].e} — ${vGloss.en}` : dict[mappedRoot].e,
+        bn: vGloss ? `${dict[mappedRoot].b} (${vGloss.bn})` : dict[mappedRoot].b,
+        note: `মূল ক্রিয়া: ${mappedRoot}`
+      };
+    }
+
+    // 5. Try stripping common verb tense endings to find a known root
+    for (const vg of VERB_ENDING_GLOSSES) {
+      if (clean.length > vg.suf.length + 1 && clean.endsWith(vg.suf)) {
+        const stem = clean.slice(0, -vg.suf.length);
+        if (dict[stem]) {
+          return {
+            en: `${dict[stem].e} — ${vg.en}`,
+            bn: `${dict[stem].b} (${vg.bn})`,
+            note: `মূল শব্দ: ${stem}`
+          };
+        }
+        // Check perfect stem reverse lookup (e.g. গেছি -> যা, খেয়েছি -> খা, করেছি -> কর)
+        if (SURFACE_TO_VERB_ROOT[stem] && dict[SURFACE_TO_VERB_ROOT[stem]]) {
+          const r = SURFACE_TO_VERB_ROOT[stem];
+          return {
+            en: `${dict[r].e} — ${vg.en}`,
+            bn: `${dict[r].b} (${vg.bn})`,
+            note: `মূল ক্রিয়া: ${r}`
+          };
+        }
+      }
+    }
+
+    // 6. Try stripping common noun/case suffixes
+    for (const sg of SUFFIX_GLOSSES) {
+      if (clean.length > sg.suf.length + 1 && clean.endsWith(sg.suf)) {
+        const stem = clean.slice(0, -sg.suf.length);
+        if (dict[stem]) {
+          return {
+            en: `${dict[stem].e} (${sg.en})`,
+            bn: `${dict[stem].b} (${sg.bn})`,
+            note: `${stem} + -${sg.suf}`
+          };
+        }
+      }
+    }
+
+    // 7. Check endings table directly if it is a suffix tile
+    const dataEndings = (window.BANGLA_KIT_DATA && window.BANGLA_KIT_DATA.endings) || [];
+    const endItem = dataEndings.find(e => e.text === clean);
+    if (endItem) {
+      return {
+        en: endItem.label_en || 'grammatical suffix',
+        bn: endItem.label_bn || 'শব্দের প্রত্যয় বা বিভক্তি',
+        note: endItem.example || ''
+      };
+    }
+
+    return null;
+  }
+
   window.BanglaEngine = {
     transliterate,
     joinWordAndEnding,
@@ -929,6 +1095,7 @@
     agreeVerbWithSubject,
     findRhymes,
     getSmartSuggestions,
+    getWordMeaning,
     speakWord,
     speakPoemLines,
     stopSpeaking,

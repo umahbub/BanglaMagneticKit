@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="theme-fridge show-phonetics">
+<body class="theme-fridge show-phonetics show-meanings">
 
   <!-- Refined Editorial Header -->
   <header class="app-header">
@@ -80,6 +80,10 @@
           <div class="dropdown-section-title">উচ্চারণ ও ব্যাকরণ &middot; Speech &amp; Grammar</div>
           <button id="btnTogglePhonetics" class="dropdown-item active">
             <span>ইংরেজি উচ্চারণ বানান (Phonetics)</span>
+            <strong class="status-pill">ON</strong>
+          </button>
+          <button id="btnToggleMeanings" class="dropdown-item active">
+            <span>শব্দের বাংলা ও ইংরেজি অর্থ (Word Meanings)</span>
             <strong class="status-pill">ON</strong>
           </button>
           <button id="btnToggleAutoSpeak" class="dropdown-item active">
@@ -349,6 +353,18 @@
             </button>
           </div>
 
+          <div id="inspMeaningBox" class="insp-meaning-box hidden">
+            <div class="meaning-row">
+              <span class="meaning-lang-tag">বাংলা</span>
+              <span id="inspMeaningBn" class="meaning-text-bn"></span>
+            </div>
+            <div class="meaning-row">
+              <span class="meaning-lang-tag meaning-lang-en">EN</span>
+              <span id="inspMeaningEn" class="meaning-text-en"></span>
+            </div>
+            <div id="inspMeaningNote" class="meaning-note hidden"></div>
+          </div>
+
           <div id="inspMorphBreakdown" class="insp-morph-breakdown hidden">
             <span id="inspMorphFormula">মাছ + এ</span>
             <button id="btnInspPeelEnding" class="btn-peel" title="বিভক্তি আলাদা করুন">মূল শব্দ</button>
@@ -469,6 +485,17 @@
             </div>
           </div>
 
+          <div class="form-row-2col">
+            <div class="form-row">
+              <label for="newWordMeaningBn">সহজ বাংলা অর্থ (Simple Bangla Meaning)</label>
+              <input type="text" id="newWordMeaningBn" placeholder="যেমন: রঙিন পতঙ্গ" />
+            </div>
+            <div class="form-row">
+              <label for="newWordMeaningEn">ইংরেজি অর্থ (English Meaning)</label>
+              <input type="text" id="newWordMeaningEn" placeholder="e.g. butterfly" />
+            </div>
+          </div>
+
           <div class="new-word-preview-box">
             <div class="preview-title">শব্দের সম্ভাব্য রূপ (Preview Forms)</div>
             <div id="newWordFormsPreview" class="inflection-chips"></div>
@@ -584,6 +611,7 @@
   <!-- Scripts -->
   <script src="js/brand_config.js"></script>
   <script src="js/words_data.js"></script>
+  <script src="js/word_meanings.js"></script>
   <script src="js/bangla_engine.js"></script>
   <script src="js/app.js"></script>
 </body>

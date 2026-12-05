@@ -57,6 +57,7 @@
     searchQuery: '',
     activeLetter: '',
     showPhonetics: true,
+    showMeanings: true,
     autoSpeak: true,
     autoAgree: true,
     boardTheme: 'theme-fridge',
@@ -132,6 +133,10 @@
   const elInspCategoryBadge = document.getElementById('inspCategoryBadge');
   const elInspWordBn = document.getElementById('inspWordBn');
   const elInspWordPhonetic = document.getElementById('inspWordPhonetic');
+  const elInspMeaningBox = document.getElementById('inspMeaningBox');
+  const elInspMeaningBn = document.getElementById('inspMeaningBn');
+  const elInspMeaningEn = document.getElementById('inspMeaningEn');
+  const elInspMeaningNote = document.getElementById('inspMeaningNote');
   const elInspMorphBreakdown = document.getElementById('inspMorphBreakdown');
   const elInspMorphFormula = document.getElementById('inspMorphFormula');
   const elSubjectPills = document.getElementById('subjectPills');
@@ -339,6 +344,13 @@
 
       const ph = item.p || Engine.transliterate(item.w);
       const displayW = isEnding ? `-${item.w}` : item.w;
+
+      if (state.showMeanings && Engine.getWordMeaning) {
+        const m = Engine.getWordMeaning(item.w);
+        if (m && (m.bn || m.en)) {
+          tile.title = `${displayW} (${ph}) — ${m.bn ? m.bn + ' • ' : ''}${m.en || ''}`;
+        }
+      }
 
       tile.innerHTML = `
         <div class="tile-text-col">
@@ -705,6 +717,13 @@
       const ph = Engine.transliterate(tile.word);
       const displayWord = tile.isEnding ? `-${tile.word}` : tile.word;
 
+      if (state.showMeanings && Engine.getWordMeaning) {
+        const m = Engine.getWordMeaning(tile.word, tile.baseWord, tile.ending);
+        if (m && (m.bn || m.en)) {
+          el.title = `${displayWord} (${ph}) — ${m.bn ? m.bn + ' • ' : ''}${m.en || ''}`;
+        }
+      }
+
       el.innerHTML = `
         <button type="button" class="tile-delete-x" title="এই শব্দটি মুছে ফেলো (Delete this word)">✕</button>
         <div class="tile-text-col">
@@ -999,6 +1018,26 @@
     elInspCategoryBadge.textContent = CATEGORY_LABELS[tile.category] || 'শব্দ';
     elInspWordBn.textContent = tile.word;
     elInspWordPhonetic.textContent = `/${ph}/`;
+
+    // Populate bilingual word meaning card (Simple Bangla + English)
+    if (elInspMeaningBox && Engine.getWordMeaning) {
+      const m = Engine.getWordMeaning(tile.word, tile.baseWord, tile.ending);
+      if (m && (m.bn || m.en)) {
+        if (elInspMeaningBn) elInspMeaningBn.textContent = m.bn || '—';
+        if (elInspMeaningEn) elInspMeaningEn.textContent = m.en || '—';
+        if (elInspMeaningNote) {
+          if (m.note) {
+            elInspMeaningNote.textContent = m.note;
+            elInspMeaningNote.classList.remove('hidden');
+          } else {
+            elInspMeaningNote.classList.add('hidden');
+          }
+        }
+        elInspMeaningBox.classList.remove('hidden');
+      } else {
+        elInspMeaningBox.classList.add('hidden');
+      }
+    }
 
     if (tile.ending && tile.baseWord && tile.baseWord !== tile.word) {
       elInspMorphBreakdown.classList.remove('hidden');
@@ -1655,9 +1694,13 @@
     const modal = document.getElementById('modalAddWord');
     const bnInput = document.getElementById('newWordBn');
     const phInput = document.getElementById('newWordPhonetic');
+    const mBnInput = document.getElementById('newWordMeaningBn');
+    const mEnInput = document.getElementById('newWordMeaningEn');
     modal.classList.remove('hidden');
     bnInput.value = prefill;
     phInput.value = prefill ? Engine.transliterate(prefill) : '';
+    if (mBnInput) mBnInput.value = '';
+    if (mEnInput) mEnInput.value = '';
     updateNewWordPreview();
     bnInput.focus();
   }
@@ -1795,6 +1838,19 @@
         btnPhon.classList.toggle('active', state.showPhonetics);
         btnPhon.querySelector('.status-pill').textContent = state.showPhonetics ? 'ON' : 'OFF';
         renderBoard();
+      });
+    }
+
+    const btnMeanings = document.getElementById('btnToggleMeanings');
+    if (btnMeanings) {
+      btnMeanings.addEventListener('click', () => {
+        state.showMeanings = !state.showMeanings;
+        document.body.classList.toggle('show-meanings', state.showMeanings);
+        btnMeanings.classList.toggle('active', state.showMeanings);
+        btnMeanings.querySelector('.status-pill').textContent = state.showMeanings ? 'ON' : 'OFF';
+        renderBoard();
+        renderWordBrowser();
+        renderInspector();
       });
     }
 
@@ -2142,9 +2198,13 @@
       if (!w) return;
       const p = document.getElementById('newWordPhonetic').value.trim() || Engine.transliterate(w);
       const c = elNewWordCat.value || 'general';
+      const mBnEl = document.getElementById('newWordMeaningBn');
+      const mEnEl = document.getElementById('newWordMeaningEn');
+      const m_bn = mBnEl ? mBnEl.value.trim() : '';
+      const m_en = mEnEl ? mEnEl.value.trim() : '';
       const addDirectly = document.getElementById('chkAddDirectlyToBoard').checked;
 
-      const newEntry = { w, p, c, f: 10, pop: true, root: true, ends: [], isCustom: true };
+      const newEntry = { w, p, c, f: 10, pop: true, root: true, ends: [], isCustom: true, m_bn, m_en };
       customWords.unshift(newEntry);
       localStorage.setItem(STORAGE_CUSTOM_WORDS, JSON.stringify(customWords));
       DATA.words.unshift(newEntry);
